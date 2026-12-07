@@ -1,9 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <rect width="120" height="120" rx="28" fill="#1D1A17"/>
-  <g fill="none" stroke="#C8673F" stroke-width="11">
-    <path d="M44 27.5H63a15 15 0 0 1 0 30H44"/>
-    <path d="M44 57.5H66a17.5 17.5 0 0 1 0 35H44"/>
-  </g>
-  <path fill="#F2ECE3" d="M33 25.5Q33 22 36.5 22H43.5Q47 22 47 25.5V98H44.6V93H43V98H40.4V95H38.8V98H36.4V91H35V98H33Z"/>
-  <path stroke="#1D1A17" stroke-width="1.3" d="M37.7 72V99M41.6 80V99M44.3 76V99"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -11"/></filter>
+<filter id="mesh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+ <g filter="url(#goo)" fill="#fff">
+  <circle cx="100" cy="98" r="56"/>
+  <circle cx="100" cy="42" r="25"/><circle cx="58" cy="54" r="25"/><circle cx="142" cy="54" r="25"/>
+  <circle cx="36" cy="96" r="24"/><circle cx="164" cy="96" r="24"/>
+  <circle cx="48" cy="140" r="23"/><circle cx="152" cy="140" r="23"/><circle cx="100" cy="146" r="28"/>
+  <rect x="70" y="140" width="18" height="48" rx="9"/><rect x="118" y="150" width="14" height="30" rx="7"/>
+ </g>
+ <path d="M-10 140 C18 142 40 128 54 102 C68 76 76 46 64 38 C52 30 42 52 46 82 L50 146 C52 162 90 164 96 136 C100 112 80 100 66 110 C84 102 100 104 112 112 C118 118 120 130 120 150 L120 118 C122 102 140 94 154 100 C164 104 172 110 214 108" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</mask>
+</defs>
+<g mask="url(#m)">
+ <rect width="200" height="200" fill="#FF1238"/>
+ <g filter="url(#mesh)">
+  <circle cx="45" cy="40" r="38" fill="#FF7BE0"/><circle cx="100" cy="30" r="26" fill="#FF2F9A"/>
+  <circle cx="165" cy="35" r="38" fill="#3D7CFF"/><circle cx="168" cy="95" r="24" fill="#9DB8FF"/>
+  <circle cx="140" cy="70" r="22" fill="#C25BFF"/><circle cx="95" cy="100" r="26" fill="#FF0A2E"/>
+  <circle cx="30" cy="150" r="36" fill="#0A7F3F"/><circle cx="70" cy="175" r="22" fill="#8DB300"/>
+  <circle cx="110" cy="180" r="34" fill="#FFB800"/><circle cx="170" cy="160" r="36" fill="#FF5A00"/>
+ </g>
+</g>
 </svg>
