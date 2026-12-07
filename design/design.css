@@ -157,3 +157,40 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 /* sentence case on this site: no all-caps labels */
 .bnr-k{font-size:14px;letter-spacing:0;text-transform:none}
 .menu-lang p{letter-spacing:0;text-transform:none}
+
+/* ───────── Загострена геометрія: зрізаний кут замість заокруглень ───────── */
+:root{--cut:clamp(24px,2.4vw,36px);--cut-m:20px;--cut-s:13px}
+.cut-br{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+
+/* Площини — гострі прямокутники */
+.ds-card,.bnr,.svc-fig,.lang-menu,.lang-menu button,.lang-btn,.btn{border-radius:0}
+
+/* Картки — зрізаний нижній правий кут */
+.ds-panel{--c:var(--cut-m)}
+.svc{--c:var(--cut)}
+.st-out{--c:var(--cut-s)}
+.form{--c:clamp(20px,2vw,30px)}
+.fig-id .card{--c:10px}
+.st-n{--c:12px}
+.ds-panel,.svc,.st-out,.form,.fig-id .card,.st-n{
+  border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);
+}
+.ds-panel{padding-bottom:14px}
+.svc{border-color:transparent;box-shadow:0 18px 40px -32px rgba(30,29,40,.5)}
+.svc:hover{box-shadow:0 34px 64px -36px rgba(30,29,40,.42)}
+
+/* Кружечки — на ромби й квадрати */
+.kicker::before{border-radius:0;transform:rotate(45deg)}
+.svc-list li::before{width:10px;height:10px;margin:0 3px;border-radius:0;transform:rotate(45deg);background:var(--grad);-webkit-mask:none;mask:none}
+.fig-id .sw i{border-radius:0}
+.fig-web *{border-radius:0}
+.fig-web .br{border-radius:2px}
+.fig-web .ph{border-radius:8px}
+.br-bar i{border-radius:50%}
+.br-nav b{border-radius:0;transform:rotate(45deg)}
+/* залишки заокруглень */
+.ds .st-out,.ds .kind span,.ds .seg,.ds .seg button,.ds .soc,.ds .bnr-btn,.ds .lang-btn{border-radius:0}
+.ds .fig-web span,.ds .fig-web em,.ds .fig-web b{border-radius:0}
+.ds .fig-web .br-bar i{border-radius:50%}
+.ds .burger{border-radius:0}
