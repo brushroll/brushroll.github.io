@@ -4,18 +4,24 @@
 
   /* ===== Налаштування — заміни на свої ===== */
   const CONFIG = {
-    brand: "Brush’n’Roll",          // назва студії
+    brand: "Brushroll",          // назва студії
     email: "mryndzak38@gmail.com",    // куди приходять заявки (видно на сайті)
     phone: "",                        // телефон, напр. "+48 512 345 678"; порожньо — рядок схований
     instagram: "",                    // нік без @; порожньо — посилання сховане
-    minOrder: 900,                    // мінімальна сума замовлення муралу, zł
-    volume: { from: 5, to: 60, max: 0.3 }, // знижка за площу: 0 до from м², плавно росте до max (30%) від to м²
-    levels: { simple: 220, medium: 320, high: 450, real: 1200 }, // zł за м² за рівнем деталізації (ринок PL 2026: 150–300 / 250–400 / 350–500 / 400–900)
-    paintings: {                      // картина = основа + м² полотна × ставка рівня, округлено до 50 zł
-      base: 300,                      // підрамник, ґрунт, лак, доставка й монтаж, zł
-      min: 675,                       // мінімальна ціна картини, zł (−25% від 900, листопад 2026)
+    telegram: "",                     // нік без @ (t.me/нік); порожньо — посилання сховане
+    whatsapp: "",                     // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
+    minOrder: 200,                    // мінімальна сума замовлення муралу, €
+    volume: { from: 4, to: 60, start: 0.04, max: 0.3 }, // знижка за площу: з 4 м² одразу 4%, далі плавно до 30% від 60 м²
+    levels: { simple: 50, medium: 90, high: 125, real: 230 }, // € за м² за рівнем деталізації; +20% 29.11.2026 (було 220/320/450/1200), real 1440 → 1000 3.12.2026; ринок PL 2026: 150–300 / 250–400 / 350–500 / 400–900)
+    paintings: {                      // картина = основа + м² полотна × ставка рівня, округлено до 10 €
+      base: 70,                       // підрамник, ґрунт, лак, доставка й монтаж, €
+      min: 155,                       // мінімальна ціна картини, €
       side: [20, 300],                // допустима довжина сторони полотна, см
-      rates: { simple: 750, medium: 1500, high: 2250, real: 3150 }, // zł за м² полотна, знижено на 25% у листопаді 2026 (ринок PL 2026: реалістична олія 50×70 на замовлення ≈ 1850–1950 zł, проста абстракція 50×70–100×70 ≈ 450–800 zł)
+      size: { from: 0.35, to: 2.5, max: 0.55 }, // знижка за формат: 0 до 0,35 м² (= 50×70), росте до 55% від 2,5 м² — 5.12.2026 посилено двічі (було to 3 / max 0,3), бо великі формати виходили надто дорогі
+      bases: { simple: 60 },            // своя основа для рівня, €
+      mins: { simple: 120 },            // свій мінімум для рівня, € — нижчий за ціну 50×70, щоб формати не збігалися
+      rates: { simple: 230, medium: 350, high: 525, real: 1130 }, // € за м² полотна; simple 130 → 230 5.12.2026, бо мінімум зрівнював 50×70 і 80×100
+      // € за м² полотна, знижено на 25% у листопаді 2026 (ринок PL 2026: реалістична олія 50×70 на замовлення ≈ 1850–1950 zł, проста абстракція 50×70–100×70 ≈ 450–800 zł)
       sizes: { s: { w: 50, h: 70 }, m: { w: 80, h: 100 }, l: { w: 100, h: 150 }, xl: { w: 120, h: 240 } } // готові формати, см
     }
   };
@@ -39,6 +45,7 @@
   $$("[data-i18n]").forEach(el => { pl[el.dataset.i18n] = el.innerHTML.trim(); });
   $$("[data-i18n-aria]").forEach(el => { pl[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
   $$("[data-i18n-ph]").forEach(el => { pl[el.dataset.i18nPh] = el.getAttribute("placeholder"); });
+  $$("[data-i18n-alt]").forEach(el => { pl[el.dataset.i18nAlt] = el.getAttribute("alt"); });
   T.pl = Object.assign(pl, T.pl);
 
   let lang = "pl";
@@ -49,7 +56,7 @@
     return s;
   }
   const fmtN = (n, d = 2) => new Intl.NumberFormat(LANGS[lang].loc, { maximumFractionDigits: d }).format(n);
-  const money = n => new Intl.NumberFormat(LANGS[lang].loc, { maximumFractionDigits: 0 }).format(n) + " zł";
+  const money = n => new Intl.NumberFormat(LANGS[lang].loc, { maximumFractionDigits: 0 }).format(n) + " €";
 
   function initialLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -69,6 +76,7 @@
     $$("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     $$("[data-i18n-ph]").forEach(el => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
+    $$("[data-i18n-alt]").forEach(el => el.setAttribute("alt", t(el.dataset.i18nAlt)));
     $$("[data-brand]").forEach(el => { el.textContent = CONFIG.brand; });
     document.title = t("meta.title");
     const md = $('meta[name="description"]'); if (md) md.content = t("meta.desc");
@@ -141,173 +149,62 @@
   const hdr = $("#hdr");
   const onHdr = () => hdr.classList.toggle("scrolled", scrollY > 8);
 
-  /* ===== Банер: пензель відкриває кольоровий мурал під олівцевим ескізом =====
-     Маска — сім горизонтальних мазків «змійкою»; кожен мазок має рвані краї
-     з тонших копій, що трохи відстають. Пензель іде за кінцем мазка. */
-  const hero = $("#hero"), art = $(".art"), strokesG = $("#strokes"), maskFull = $("#mask-full");
-  const brush = $("#brush"), brushIn = $("#brush-in");
-  const meterFill = $("#meter-fill"), meterVal = $("#meter-val"), hint = $("#scroll-hint");
-  const NS = "http://www.w3.org/2000/svg";
-  const VW = 1536, VH = 1024, svgArt = $("#art");
-  const segs = [];
-  let span = 0, BS = 1, S0 = 200, box = "";
-
-  function seeded(a) {
-    return () => {
-      a = a + 0x6D2B79F5 | 0;
-      let x = Math.imul(a ^ a >>> 15, 1 | a);
-      x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
-      return ((x ^ x >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function mk(d, w, extra) {
-    const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", d);
-    p.setAttribute("stroke-width", w);
-    for (const k in extra) p.setAttribute(k, extra[k]);
-    strokesG.appendChild(p);
-    return p;
-  }
-  function dash(el, L, a) {
-    a = clamp(a, 0, L);
-    el.style.visibility = a > 0 ? "visible" : "hidden";
-    el.style.strokeDashoffset = f1(L - a);
-  }
-  function drawRow(row, a) {
-    if (row.a === a) return;
-    row.a = a;
-    dash(row.main, row.L, a);
-    row.edges.forEach(e => dash(e.el, row.L, a >= row.L ? row.L : a - e.lag));
-  }
-
-  /* Мурал на весь екран обрізаний під його пропорції (slice), тож мазки йдуть лише видимою
-     частиною: пензель не зникає за краєм. На вузькому екрані рядів більше, а пензель менший. */
-  function buildHero() {
-    const { width: w, height: h } = svgArt.getBoundingClientRect();
-    if (!w || !h) return false;
-    const k = Math.max(w / VW, h / VH), vw = w / k, vh = h / k, key = Math.round(vw) + "x" + Math.round(vh);
-    if (key === box) return false;
-    box = key;
-    strokesG.textContent = "";
-    segs.length = 0;
-    const rows = clamp(Math.round(vh / Math.min(vw * .17, 120)), 6, 12), SW = Math.round(vh / rows * 1.3);
-    const X0 = (VW - vw) / 2 - 60, X1 = (VW + vw) / 2 + 60, T0 = (VH - vh) / 2;
-    const EDGES = [
-      { o: -(SW / 2 + 3), w: 10, lag: 70, op: .5 },
-      { o: SW / 2 + 3, w: 10, lag: 45, op: .5 },
-      { o: -(SW / 2 - 7), w: 14, lag: 22, op: .85 },
-      { o: SW / 2 - 7, w: 14, lag: 34, op: .85 }
-    ];
-    BS = SW / 160;
-    S0 = SW;
-    const rnd = seeded(7), j = () => (rnd() - .5) * SW / 9;
-    let prev = null;
-    for (let i = 0; i < rows; i++) {
-      const y = T0 + vh * (i + .5) / rows, dir = i % 2 ? -1 : 1;
-      const xa = dir > 0 ? X0 : X1, xb = dir > 0 ? X1 : X0;
-      const d = `M${f1(xa)} ${f1(y + j())}Q${f1((3 * xa + xb) / 4)} ${f1(y + j())} ${VW / 2} ${f1(y + j())}T${f1(xb)} ${f1(y + j())}`;
-      const edges = EDGES.map(e => ({
-        lag: e.lag,
-        el: mk(d, e.w, { transform: `translate(0 ${e.o})`, "stroke-opacity": e.op, "stroke-linecap": "round" })
-      }));
-      const main = mk(d, SW, { "stroke-linecap": "butt" });
-      const L = main.getTotalLength();
-      [main, ...edges.map(e => e.el)].forEach(p => { p.style.strokeDasharray = `${f1(L)} ${f1(L + 40)}`; });
-      const row = { main, edges, L, dir, a: -1, start: main.getPointAtLength(0), end: main.getPointAtLength(L) };
-      drawRow(row, 0);
-      if (prev) segs.push({ len: SW, from: prev.end, to: row.start, dir: prev.dir });
-      segs.push({ len: L, row });
-      prev = row;
-    }
-    span = segs.reduce((s, g) => s + g.len, 0);
-    return true;
-  }
-
-  function paint(p) {
-    if (!segs.length) return;
-    const pp = clamp((p - .03) / .85), r = ease(clamp((p - .9) / .08));
-    let rest = S0 + pp * (span - S0), at = null;
-    for (const g of segs) {
-      const a = clamp(rest, 0, g.len);
-      if (g.row) drawRow(g.row, a);
-      if (!at && rest <= g.len) at = { g, a };
-      rest -= g.len;
-    }
-    if (!at) { const g = segs[segs.length - 1]; at = { g, a: g.len }; }
-
-    let x, y, sx, ang = 0;
-    const g = at.g;
-    if (g.row) {
-      const pt = g.row.main.getPointAtLength(at.a);
-      const nx = g.row.main.getPointAtLength(Math.min(g.row.L, at.a + 6));
-      const bk = at.a + 6 > g.row.L ? g.row.main.getPointAtLength(at.a - 6) : pt;
-      x = pt.x; y = pt.y; sx = g.row.dir;
-      ang = Math.atan2(nx.y - bk.y, sx * (nx.x - bk.x)) * 180 / Math.PI;
-    } else {
-      const k = ease(at.a / g.len);
-      x = g.from.x + (g.to.x - g.from.x) * k;
-      y = g.from.y + (g.to.y - g.from.y) * k;
-      sx = g.dir * Math.cos(Math.PI * k);
-    }
-    const tilt = 18 + Math.sin((S0 + pp * span) * .011) * 4;
-    brush.setAttribute("transform", `translate(${f1(x + r * 280)} ${f1(y + r * 220)})`);
-    brush.style.opacity = String(1 - r);
-    brushIn.setAttribute("transform", `scale(${(sx * BS).toFixed(3)} ${BS.toFixed(3)}) rotate(${f1(ang + tilt)})`);
-    maskFull.setAttribute("opacity", r.toFixed(3));
-
-    meterFill.style.transform = `scaleX(${pp.toFixed(4)})`;
-    meterVal.textContent = Math.round(pp * 100) + "%";
-    hint.classList.toggle("off", p > .02);
-    art.classList.toggle("done", r > .98);
-  }
-
-  let tp = 0, rp = 0, heroRaf = 0;
-  function heroTarget() {
-    const rc = hero.getBoundingClientRect(), h = rc.height - innerHeight;
-    return h > 0 ? clamp(-rc.top / h) : 0;
-  }
-  function heroTick() {
-    rp += (tp - rp) * .14;
-    if (Math.abs(tp - rp) < .0004) rp = tp;
-    paint(rp);
-    heroRaf = rp === tp ? 0 : requestAnimationFrame(heroTick);
-  }
-  function onHero() {
-    tp = heroTarget();
-    if (!heroRaf) heroRaf = requestAnimationFrame(heroTick);
-  }
-  if (!RM) {
-    maskFull.setAttribute("opacity", "0");
-    buildHero();
-    rp = tp = heroTarget();
-    paint(rp);
-    addEventListener("resize", () => { if (buildHero()) paint(rp); onHero(); });
-  }
-
-  /* ===== Процес: пензель веде лінію до поточного кроку ===== */
-  const proc = $(".proc"), track = $(".track"), nodes = $$(".steps .node");
-  function onProc() {
-    const vh = innerHeight, r = track.getBoundingClientRect();
-    const across = r.width > r.height;
-    const p = across ? clamp((vh * .8 - r.top) / (vh * .45)) : clamp((vh * .6 - r.top) / r.height);
-    proc.style.setProperty("--p", p.toFixed(4));
-    const reach = across ? r.left + p * r.width : r.top + p * r.height;
-    nodes.forEach(n => {
-      const b = n.getBoundingClientRect();
-      n.parentNode.classList.toggle("on", p > 0 && (across ? b.left + b.width / 2 : b.top + b.height / 2) <= reach + 2);
+  /* ===== Банер: акордеон з роботами =====
+     На десктопі активна картка розкривається, решта стоять вузькими смугами з підписом.
+     На мобільному картки гортаються пальцем, стрілки переходять на сусідню. */
+  if ($("#acc")) {
+  const acc = $("#acc"), accItems = $$(".acc-i", acc), accTabs = $$(".acc-tab", acc);
+  const accCur = $("#acc-cur"), mqAcc = matchMedia("(max-width: 900px)"), accN = accItems.length;
+  let accI = 0;
+  function setAcc(i, focus) {
+    accI = (i + accN) % accN;
+    accItems.forEach((it, k) => {
+      const on = k === accI;
+      it.classList.toggle("on", on);
+      accTabs[k].setAttribute("aria-expanded", String(on));
+      $(".acc-p", it).inert = !on && !mqAcc.matches;
     });
+    accCur.textContent = String(accI + 1).padStart(2, "0");
+    if (focus) $(".acc-h", accItems[accI]).focus({ preventScroll: true });
   }
-  // на мобільному лінія вертикальна: обрізаємо її по центру останнього кроку
-  function fitTrack() {
-    const n = nodes[nodes.length - 1], y = n.parentNode.offsetTop + n.offsetTop + n.offsetHeight / 2;
-    track.style.bottom = matchMedia("(max-width: 900px)").matches ? proc.offsetHeight - y + "px" : "";
+  const accStep = () => accItems[1].offsetLeft - accItems[0].offsetLeft;
+  function goAcc(d) {
+    if (!mqAcc.matches) return setAcc(accI + d);
+    const i = (accI + d + accN) % accN;
+    acc.scrollTo({ left: i * accStep(), behavior: RM ? "auto" : "smooth" });
   }
-  fitTrack();
-  if (document.fonts) document.fonts.ready.then(fitTrack);
-  addEventListener("resize", fitTrack);
-  if (!RM) { onProc(); addEventListener("resize", onProc); }
+  accTabs.forEach((b, k) => b.addEventListener("click", () => setAcc(k, true)));
+  $("#acc-prev").addEventListener("click", () => goAcc(-1));
+  $("#acc-next").addEventListener("click", () => goAcc(1));
+  acc.addEventListener("scroll", () => {
+    if (!mqAcc.matches) return;
+    const end = acc.scrollLeft >= acc.scrollWidth - acc.clientWidth - 2;
+    const i = end ? accN - 1 : Math.round(acc.scrollLeft / accStep());
+    if (i !== accI) setAcc(i);
+  }, { passive: true });
+  mqAcc.addEventListener("change", () => { acc.scrollLeft = 0; setAcc(mqAcc.matches ? 0 : accI); });
+  setAcc(0);
+  }
 
-  addEventListener("scroll", () => { onHdr(); if (!RM) { onHero(); onProc(); } }, { passive: true });
+  /* ===== Процес: картки лягають стосом, ліворуч видно, скільки вже сплачено ===== */
+  const steps = $$(".steps .st"), navItems = $$(".proc-nav li"), pm = $(".pm"), pmV = $("#pm-v");
+  let procI = -1;
+  function onProc() {
+    const line = innerHeight * .55;
+    let k = 0;
+    steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) k = i; });
+    if (k === procI) return;
+    procI = k;
+    steps.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); });
+    navItems.forEach((n, i) => { n.classList.toggle("on", i === k); n.classList.toggle("done", i < k); });
+    const v = +steps[k].dataset.paid;
+    pmV.textContent = v + "%";
+    pm.style.setProperty("--v", v / 100);
+  }
+  onProc();
+  addEventListener("resize", onProc);
+
+  addEventListener("scroll", () => { onHdr(); onProc(); }, { passive: true });
   onHdr();
 
   /* ===== Калькулятор муралу: площа × рівень деталізації ===== */
@@ -322,9 +219,10 @@
   const areaTxt = a => `${fmtN(a, 1)} ${LANGS[lang].m2}`;
 
   // Знижка за площу росте за логарифмом, тож ціна за м² падає, а сума все одно росте з площею
-  function volDisc(a) {
-    const V = CONFIG.volume;
-    return V.max * clamp(Math.log(a / V.from) / Math.log(V.to / V.from));
+  function volDisc(a, V = CONFIG.volume) {
+    if (a < V.from) return 0;
+    const start = V.start || 0;
+    return start + (V.max - start) * clamp(Math.log(a / V.from) / Math.log(V.to / V.from));
   }
 
   function quote() {
@@ -397,16 +295,21 @@
   /* ===== Калькулятор картини: формат полотна × рівень деталізації ===== */
   const pcalc = $("#pcalc"), pwIn = $("#pw"), phIn = $("#ph");
   const pFormulaEl = $("#pformula"), pNoteEl = $("#pnote"), pLiveEl = $("#pcalc-live"), pSizeEl = $("#pdim-txt");
+  const pDiscEl = $("#pdisc"), pHintEl = $("#psize-hint");
   const P = CONFIG.paintings, countP = counter($("#ptotal"));
   let pdim = { ...P.sizes.m }, pCut = false, pLiveT = 0;
   const cmTxt = d => `${fmtN(d.w)} × ${fmtN(d.h)} ${LANGS[lang].cm}`;
   const pLevel = () => (pcalc.querySelector('[name="plevel"]:checked') || {}).value || "medium";
 
   function pquote(level = pLevel(), d = pdim) {
-    const area = d.w * d.h / 1e4, rate = P.rates[level];
-    const rounded = Math.round((P.base + area * rate) / 50) * 50;
-    const sum = Math.max(P.min, rounded);
-    return { level, rate, area, sum, min: rounded < P.min };
+    // Що більше полотно, то нижча ставка за м² (як знижка за площу в муралах)
+    const area = d.w * d.h / 1e4, base = P.rates[level], disc = volDisc(area, P.size);
+    const rate = Math.round(base * (1 - disc));
+    const pbase = (P.bases && P.bases[level]) || P.base;
+    const rounded = Math.round((pbase + area * rate) / 10) * 10;
+    const pmin = (P.mins && P.mins[level]) || P.min;
+    const sum = Math.max(pmin, rounded);
+    return { level, base, rate, disc, area, sum, pbase, pmin, min: rounded < pmin };
   }
 
   function paintLine(q = pquote()) {
@@ -418,10 +321,15 @@
     $$("[data-prate]").forEach(el => { el.textContent = money(pquote(el.dataset.prate).sum); });
     $$("[data-size]").forEach(el => { el.textContent = cmTxt(P.sizes[el.dataset.size]); });
     $$("[data-pprice]").forEach(el => { el.textContent = money(pquote(q.level, P.sizes[el.dataset.pprice]).sum); });
+    $$("[data-pdisc]").forEach(el => { const s = P.sizes[el.dataset.pdisc], p = Math.round(volDisc(s.w * s.h / 1e4, P.size) * 100); el.textContent = p ? `−${p}%` : ""; });
     countP(q.sum, instant);
     pSizeEl.textContent = `${cmTxt(pdim)} · ${m2(q.area)}`;
-    pFormulaEl.textContent = t("pcalc.formula", { area: m2(q.area), rate: t("rate", { rate: fmtN(q.rate) }), base: money(P.base) });
-    const note = pCut ? t("pcalc.range", { min: fmtN(P.side[0]), max: fmtN(P.side[1]) }) : q.min ? t("calc.minNote", { min: money(P.min) }) : "";
+    pFormulaEl.textContent = t("pcalc.formula", { area: m2(q.area), rate: t("rate", { rate: fmtN(q.rate) }), base: money(q.pbase) });
+    const pct = Math.round(q.disc * 100);
+    pDiscEl.hidden = !pct;
+    pDiscEl.textContent = pct ? t("pcalc.disc", { pct, base: fmtN(q.base), rate: t("rate", { rate: fmtN(q.rate) }) }) : "";
+    pHintEl.textContent = t("pcalc.vol", { from: cmTxt(P.sizes.s), to: fmtN(P.size.to), max: Math.round(P.size.max * 100) });
+    const note = pCut ? t("pcalc.range", { min: fmtN(P.side[0]), max: fmtN(P.side[1]) }) : q.min ? t("calc.minNote", { min: money(q.pmin) }) : "";
     pNoteEl.hidden = !note;
     pNoteEl.textContent = note;
     $("#pp0").textContent = money(0);
@@ -455,12 +363,16 @@
     quoteBox.checked = true;
     renderQuotePrev();
   }
+  // Для декорацій калькулятора немає, тож галочку «додати розрахунок» ховаємо
   function renderQuotePrev() {
-    quotePrev.hidden = !quoteBox.checked;
-    quotePrev.textContent = quoteBox.checked ? (kind() === "painting" ? paintLine() : quoteLine()) : "";
+    const k = kind(), noQ = k === "decor" || k === "brand", on = quoteBox.checked && !noQ;
+    quoteBox.closest("label").hidden = noQ;
+    quotePrev.hidden = !on;
+    quotePrev.textContent = on ? (k === "painting" ? paintLine() : quoteLine()) : "";
   }
   $("#calc-cta").addEventListener("click", () => setKind("mural"));
   $("#art-cta").addEventListener("click", () => setKind("painting"));
+  $("#decor-cta").addEventListener("click", () => setKind("decor"));
   form.addEventListener("change", e => { if (e.target.name === "kind" || e.target === quoteBox) renderQuotePrev(); });
 
   function formStatus(msg, err) {
@@ -477,12 +389,12 @@
       field(name ? "contact" : "name").focus();
       return;
     }
-    const isP = kind() === "painting";
-    const lines = [t(isP ? "form.kPaint" : "form.kMural"), "", `${t("form.name")}: ${name}`, `${t("form.contact")}: ${contact}`];
+    const k = kind(), isP = k === "painting", isD = k === "decor", isB = k === "brand";
+    const lines = [t(isP ? "form.kPaint" : isD ? "form.kDecor" : isB ? "form.kBrand" : "form.kMural"), "", `${t("form.name")}: ${name}`, `${t("form.contact")}: ${contact}`];
     if (place) lines.push(`${t("form.place")}: ${place}`);
     if (msg) lines.push("", msg);
-    if (quoteBox.checked) lines.push("", isP ? paintLine() : quoteLine());
-    const subject = t(isP ? "form.subjectP" : "form.subject", { name });
+    if (quoteBox.checked && !isD && !isB) lines.push("", isP ? paintLine() : quoteLine());
+    const subject = t(isP ? "form.subjectP" : isD ? "form.subjectD" : isB ? "form.subjectB" : "form.subject", { name });
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     formStatus(t("form.sent", { email: CONFIG.email }));
   });
@@ -495,6 +407,15 @@
   const ig = CONFIG.instagram.replace(/^@/, "");
   $("#c-ig").hidden = !ig;
   $$('[data-cfg="instagram"]').forEach(a => { a.href = "https://www.instagram.com/" + encodeURIComponent(ig) + "/"; a.textContent = "@" + ig; });
+  const tg = CONFIG.telegram.trim().replace(/^@/, ""), wa = CONFIG.whatsapp.replace(/\D/g, "");
+  const tgUrl = "https://t.me/" + encodeURIComponent(tg), waUrl = "https://wa.me/" + wa;
+  $("#c-tg").hidden = !tg;
+  $("#c-wa").hidden = !wa;
+  $$('[data-cfg="telegram"]').forEach(a => { a.href = tgUrl; a.textContent = "@" + tg; });
+  $$('[data-cfg="whatsapp"]').forEach(a => { a.href = waUrl; a.textContent = CONFIG.whatsapp; });
+  $$('[data-soc="telegram"]').forEach(a => { a.href = tgUrl; a.hidden = !tg; });
+  $$('[data-soc="whatsapp"]').forEach(a => { a.href = waUrl; a.hidden = !wa; });
+  $("#ftr-soc").hidden = !tg && !wa;
 
   /* ===== Поява блоків і рік ===== */
   const reveals = $$("[data-reveal]");
