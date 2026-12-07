@@ -427,6 +427,29 @@
   } else {
     reveals.forEach(el => el.classList.add("in"));
   }
+  /* ===== Відео в банері: вантажимо лише коли доїхали, і не при reduced motion ===== */
+  const vids = $$("video[data-src]");
+  if (vids.length) {
+    const startVid = v => {
+      if (v.dataset.started) return;
+      v.dataset.started = "1";
+      v.muted = true;
+      v.src = v.dataset.src;
+      const go = v.play();
+      if (go && go.catch) go.catch(() => {});
+    };
+    if (RM) {
+      /* reduced motion: лишаємо постер, відео не вантажимо */
+    } else if ("IntersectionObserver" in window) {
+      const vio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { startVid(e.target); vio.unobserve(e.target); }
+      }), { rootMargin: "300px 0px" });
+      vids.forEach(v => vio.observe(v));
+    } else {
+      vids.forEach(startVid);
+    }
+  }
+
   $("#yr").textContent = new Date().getFullYear();
 
   setLang(initialLang(), false);

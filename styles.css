@@ -148,8 +148,6 @@ html.rm .acc-i,html.rm .acc-i img,html.rm .acc-p,html.rm .acc-tab,html.rm .acc-i
 /* Ескіз: пензель підкреслює 0 */
 .b-sketch{grid-column:span 7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px);align-items:center;background:var(--soft)}
 .b-copy{display:flex;flex-direction:column;gap:10px}
-.swash{position:absolute;z-index:-1;left:-6%;bottom:-.04em;width:112%;height:.3em;overflow:visible}
-.swash path{fill:none;stroke:var(--accent-2);stroke-width:13;stroke-linecap:round;filter:url(#rough);opacity:.9;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--ease) .35s}
 .pin{position:relative;margin:0;padding:8px 8px 26px;background:#fffcf4;box-shadow:0 22px 40px -22px rgba(30,29,40,.45),0 2px 6px rgba(30,29,40,.08);transform:rotate(-3deg);transition:transform .9s var(--ease) .15s}
 .pin::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(194,212,255,.85);transform:rotate(4deg);box-shadow:0 1px 2px rgba(30,29,40,.08)}
 .pin img{display:block;width:100%;height:auto;aspect-ratio:1206/600;object-fit:cover;mix-blend-mode:multiply;filter:saturate(.7) contrast(1.22) brightness(.98)}
@@ -157,12 +155,6 @@ html.rm .acc-i,html.rm .acc-i img,html.rm .acc-p,html.rm .acc-tab,html.rm .acc-i
 .b-sketch:hover .pin{transform:rotate(-1deg) translateY(-4px)}
 /* Матеріали: плями фарби */
 .b-mat{grid-column:span 5;background:var(--tile);padding-top:clamp(28px,4vw,48px)}
-.daubs{position:absolute;top:-10px;right:6px;width:min(58%,250px);mix-blend-mode:multiply;filter:url(#blob)}
-.daubs .d{mix-blend-mode:multiply;opacity:.94;transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
-.daubs .d:nth-child(2){transition-delay:.12s}
-.daubs .d:nth-child(3){transition-delay:.24s}
-.daubs .d:nth-child(4){transition-delay:.36s}
-.daubs .d:nth-child(5){transition-delay:.46s}
 .b-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
 .b-chips li{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:500}
 .b-chips li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
@@ -194,10 +186,8 @@ html.rm .acc-i,html.rm .acc-i img,html.rm .acc-p,html.rm .acc-tab,html.rm .acc-i
 .mk.m0 b{transform:translateX(-9px);text-align:left}
 .mk.m2 b{transform:translateX(calc(-100% + 9px));text-align:right}
 .mk.m1 i{border-color:var(--hi);background:var(--hi)}
-html.js:not(.rm) .b-tile:not(.in) .swash path{stroke-dashoffset:1}
-html.js:not(.rm) .b-tile:not(.in) .pin{transform:rotate(-9deg) translate(16px,26px)}
-html.js:not(.rm) .b-tile:not(.in) .daubs .d{transform:scale(0)}
-html.js:not(.rm) .b-tile:not(.in) .pseg::after{transform:scaleX(0)}
+html.js:not(.rm) .b-tile:not(.in) html.js:not(.rm) .b-tile:not(.in) .pin{transform:rotate(-9deg) translate(16px,26px)}
+html.js:not(.rm) .b-tile:not(.in) html.js:not(.rm) .b-tile:not(.in) .pseg::after{transform:scaleX(0)}
 
 /* Секції */
 .sec{padding:clamp(72px,10vw,140px) 0}
@@ -460,8 +450,7 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
   .hero-ctas .btn{flex:1}
   .b-sketch,.pay-cols{grid-template-columns:1fr}
   .pin{width:88%;margin:6px auto 4px}
-  .daubs{width:56%}
-  .pay-bar{margin-top:30px}
+    .pay-bar{margin-top:30px}
   .mk.m1 b{top:auto;bottom:20px}
   .levels{gap:10px}
   .lvl img{aspect-ratio:1}
@@ -554,17 +543,20 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);
 }
 
-/* clip-path зрізає box-shadow і бордер по діагоналі — тому обвідка й тінь через drop-shadow */
-.lvl,.area,.form{border-color:transparent;box-shadow:none;
-  filter:drop-shadow(0 0 .7px rgba(30,29,40,.3)) drop-shadow(0 16px 26px rgba(30,29,40,.09))}
+/* clip-path зрізає box-shadow — підняття карток лишаємо через drop-shadow,
+   а саму обвідку малює справжня лінія (див. блок «Коса лінія на зрізі») */
+.lvl,.area{box-shadow:none;--cut-stroke:var(--line);
+  filter:drop-shadow(0 16px 26px rgba(30,29,40,.09))}
+.form{border-color:transparent;box-shadow:none;
+  filter:drop-shadow(0 22px 34px rgba(30,29,40,.13))}
 
 /* Кружечки — на ромби */
 .kicker::before,.b-chips li::before,.proc-nav li::after{border-radius:0;transform:rotate(45deg)}
-/* вибрана картка рівня: обвідка має йти і по зрізу */
-.lvl:has(input:checked){box-shadow:none;
-  filter:drop-shadow(0 0 .8px var(--accent)) drop-shadow(0 0 .8px var(--accent)) drop-shadow(0 18px 28px rgba(30,29,40,.14))}
-.dark .lvl:has(input:checked){box-shadow:none;
-  filter:drop-shadow(0 0 .8px var(--hi)) drop-shadow(0 0 .8px var(--hi)) drop-shadow(0 18px 28px rgba(0,0,0,.6))}
+/* вибрана картка рівня */
+.lvl:has(input:checked){box-shadow:none;--cut-stroke:var(--accent);--cw:1.5px;
+  filter:drop-shadow(0 18px 28px rgba(30,29,40,.16))}
+.dark .lvl:has(input:checked){box-shadow:none;--cut-stroke:var(--hi);--cw:1.5px;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.6))}
 .st{--c:var(--cut);border-radius:0;
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
 
@@ -573,7 +565,7 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
    (аж до градієнта — тоді колір на зрізі точно збігається з сусідніми краями).
    Маска лишає від нього лише смужку по діагоналі в кутку --c.
    clip-path зрізає рівно половину смужки, тому вона вдвічі ширша за видиму лінію --cw. */
-.st::after,.chip::after,.step-n::after{
+.st::after,.chip::after,.step-n::after,.lvl::before,.area::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
   background:var(--cut-stroke,var(--line));
   -webkit-mask:linear-gradient(to bottom right,
@@ -592,7 +584,6 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
 .chip:hover{--cut-stroke:rgba(255,255,255,.4)}
 .chip:has(input:checked){--cut-stroke:var(--hi);--cw:1.5px}
 
-/* У темній секції картки знову мають бордер — там обвідку дає той самий drop-shadow */
-.dark .lvl,.dark .area{border-color:transparent;box-shadow:none;
-  filter:drop-shadow(0 0 .7px rgba(255,255,255,.26)) drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+.dark .lvl,.dark .area{box-shadow:none;--cut-stroke:rgba(255,255,255,.14);
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
 .dark .step-n{--cut-stroke:var(--on-dark)}
