@@ -567,3 +567,32 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
   filter:drop-shadow(0 0 .8px var(--hi)) drop-shadow(0 0 .8px var(--hi)) drop-shadow(0 18px 28px rgba(0,0,0,.6))}
 .st{--c:var(--cut);border-radius:0;
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+
+/* ───────── Коса лінія на зрізі: обвідка не має розриватися ─────────
+   Псевдоелемент лежить на всій картці й зафарбований тим самим, чим обвідка
+   (аж до градієнта — тоді колір на зрізі точно збігається з сусідніми краями).
+   Маска лишає від нього лише смужку по діагоналі в кутку --c.
+   clip-path зрізає рівно половину смужки, тому вона вдвічі ширша за видиму лінію --cw. */
+.st::after,.chip::after,.step-n::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:var(--cut-stroke,var(--line));
+  -webkit-mask:linear-gradient(to bottom right,
+    transparent calc(50% - var(--cw,1px)),#000 calc(50% - var(--cw,1px)),
+    #000 calc(50% + var(--cw,1px)),transparent calc(50% + var(--cw,1px)))
+    right bottom/var(--c) var(--c) no-repeat;
+  mask:linear-gradient(to bottom right,
+    transparent calc(50% - var(--cw,1px)),#000 calc(50% - var(--cw,1px)),
+    #000 calc(50% + var(--cw,1px)),transparent calc(50% + var(--cw,1px)))
+    right bottom/var(--c) var(--c) no-repeat;
+}
+.st.on{--cw:1.5px}
+.st.on::after{background:var(--grad)}
+.step-n{position:relative;--cut-stroke:var(--ink)}
+.chip{--cut-stroke:rgba(255,255,255,.16)}
+.chip:hover{--cut-stroke:rgba(255,255,255,.4)}
+.chip:has(input:checked){--cut-stroke:var(--hi);--cw:1.5px}
+
+/* У темній секції картки знову мають бордер — там обвідку дає той самий drop-shadow */
+.dark .lvl,.dark .area{border-color:transparent;box-shadow:none;
+  filter:drop-shadow(0 0 .7px rgba(255,255,255,.26)) drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+.dark .step-n{--cut-stroke:var(--on-dark)}
