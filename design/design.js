@@ -6,8 +6,8 @@
   const CONFIG = {
     brand: "Brushroll",          // назва (лого не міняємо)
     email: "mryndzak38@gmail.com",    // куди приходять заявки
-    telegram: "",                     // нік без @; порожньо — сховано
-    whatsapp: ""                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
+    telegram: "MykhailoRyndzak",                     // нік без @; порожньо — сховано
+    whatsapp: "+380508768859"                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
   };
 
   const $ = (s, r = document) => r.querySelector(s);
