@@ -3,7 +3,7 @@
    {brand}, {total}, {min} тощо підставляються в app.js. */
 window.T = {
   pl: {
-    "meta.title": "{brand} — ręcznie malowane murale i obrazy do wnętrz",
+    "meta.title": "{brand} — malowanie ścian",
     "meta.desc": "Murale i obrazy na płótnie we Wrocławiu, a po uzgodnieniu — w innych miastach i krajach. Bezpłatny szkic, materiały w cenie, cała kwota przed malowaniem na jedną fakturę. Kalkulator ceny online.",
     "menu.close": "Zamknij menu",
     "rate": "{rate} €/m²",
@@ -26,7 +26,7 @@ window.T = {
   },
 
   en: {
-    "meta.title": "{brand} — hand-painted murals and paintings for interiors",
+    "meta.title": "{brand} — wall painting",
     "meta.desc": "Murals and canvas paintings in Wrocław, and in other cities and countries by arrangement. Free sketch, materials included, full payment before painting on a single invoice. Online price calculator.",
     "menu.open": "Open menu",
     "menu.close": "Close menu",
@@ -235,7 +235,7 @@ window.T = {
   },
 
   uk: {
-    "meta.title": "{brand} — ручний розпис стін і картини для інтерʼєру",
+    "meta.title": "{brand} — розпис стін",
     "meta.desc": "Розпис стін і картини на полотні у Вроцлаві, а за домовленістю — в інших містах і країнах. Безкоштовний ескіз, матеріали в ціні, уся сума перед розписом за однією фактурою. Онлайн-калькулятор ціни.",
     "menu.open": "Відкрити меню",
     "menu.close": "Закрити меню",
