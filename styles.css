@@ -530,3 +530,40 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
   .ph::before{-webkit-mask-image:linear-gradient(0deg,#000 0 44%,rgba(0,0,0,0) 78%);mask-image:linear-gradient(0deg,#000 0 44%,rgba(0,0,0,0) 78%)}
   .ph::after{background:linear-gradient(0deg,rgba(18,17,30,.86) 0,rgba(18,17,30,.5) 38%,rgba(18,17,30,.08) 70%)}
 }
+
+/* ───────── Загострена геометрія: зрізаний кут замість заокруглень ───────── */
+:root{--cut:clamp(24px,2.4vw,36px);--cut-m:20px;--cut-s:13px}
+
+/* Великі площини й керування — гострі прямокутники */
+.ph,.bnr,.btn,.bnr-btn,.lang-btn,.lang-menu,.lang-menu button,.burger,.seg,.seg button,
+.soc,.kind span,.b-chips li,.acc-tag,.st .tag,.dim input,.quote-prev,.pm-bar,.acc-tab,
+.pay-bar .a,.pay-bar .b,.cv::before{border-radius:0}
+
+/* Картки — зрізаний нижній правий кут */
+.acc-i{--c:clamp(28px,3vw,44px)}
+.b-tile,.lvl,.area,.sum,.form,.proc-meter,.spaces-img img{--c:var(--cut)}
+.chip{--c:10px}
+.st-ic{--c:12px}
+.arr{--c:11px}
+.acc-tab i{--c:9px}
+.step-n{--c:7px}
+.lvl::after{--c:7px}
+.acc-i,.b-tile,.lvl,.area,.sum,.form,.proc-meter,.spaces-img img,
+.chip,.st-ic,.arr,.acc-tab i,.step-n,.lvl::after{
+  border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);
+}
+
+/* clip-path зрізає box-shadow і бордер по діагоналі — тому обвідка й тінь через drop-shadow */
+.lvl,.area,.form{border-color:transparent;box-shadow:none;
+  filter:drop-shadow(0 0 .7px rgba(30,29,40,.3)) drop-shadow(0 16px 26px rgba(30,29,40,.09))}
+
+/* Кружечки — на ромби */
+.kicker::before,.b-chips li::before,.proc-nav li::after{border-radius:0;transform:rotate(45deg)}
+/* вибрана картка рівня: обвідка має йти і по зрізу */
+.lvl:has(input:checked){box-shadow:none;
+  filter:drop-shadow(0 0 .8px var(--accent)) drop-shadow(0 0 .8px var(--accent)) drop-shadow(0 18px 28px rgba(30,29,40,.14))}
+.dark .lvl:has(input:checked){box-shadow:none;
+  filter:drop-shadow(0 0 .8px var(--hi)) drop-shadow(0 0 .8px var(--hi)) drop-shadow(0 18px 28px rgba(0,0,0,.6))}
+.st{--c:var(--cut);border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
