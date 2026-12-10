@@ -234,3 +234,6 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
     #000 calc(50% + var(--cw,1px)),transparent calc(50% + var(--cw,1px)))
     right bottom/var(--c) var(--c) no-repeat;
 }
+
+/* Кнопка на окрему сторінку послуг */
+.svc-more{display:flex;justify-content:center;margin-top:clamp(22px,2.4vw,34px)}
