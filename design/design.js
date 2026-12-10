@@ -57,8 +57,8 @@
       "svc.moreShort": "Full list of services",
       "nav.work": "Work",
       "work.kicker": "Selected work",
-      "work.title": "Seven projects that <em>shipped</em>",
-      "work.sub": "Websites, apps and dashboards for clients in the US and Ukraine. Open any card for the full case study.",
+      "work.title": "Eight projects that <em>shipped</em>",
+      "work.sub": "Websites, apps, dashboards and a product film — clients in the US and Ukraine. Linked cards open the full case study.",
       "work.w1.a": "Precision medicine over telehealth.",
       "work.w1.d": "Allen, an AI assistant that turns a lab panel into a plan.",
       "work.w2.a": "A New York optician since 1971.",
@@ -73,6 +73,9 @@
       "work.w6.d": "The Inbox, team chat and My overview.",
       "work.w7.a": "The admin dashboard behind GreenCity, an eco platform for habits and local initiatives.",
       "work.w7.d": "One sidebar, one toolbar, one table grammar — repeated across 10 sections.",
+      "work.w8.a": "An AI tool that keeps a local business visible online.",
+      "work.w8.d": "The product film: UI and screen animation, desktop and mobile cuts.",
+      "work.play": "Play the CATTIX film",
       "svc.more": "Full list of services — print, graphics, signage",
       "svc.t1": "Logo",
       "svc.p1": "A mark and name that are easy to remember and work at any size — from a phone icon to a shop sign.",
@@ -174,8 +177,8 @@
       "svc.moreShort": "Повний перелік послуг",
       "nav.work": "Роботи",
       "work.kicker": "Вибрані роботи",
-      "work.title": "Сім проєктів, <em>які пішли в роботу</em>",
-      "work.sub": "Сайти, застосунки й панелі для клієнтів зі США та України. Клік на картці відкриває повний кейс.",
+      "work.title": "Вісім проєктів, <em>які пішли в роботу</em>",
+      "work.sub": "Сайти, застосунки, панелі та продуктове відео — клієнти зі США й України. Картки з посиланням ведуть на повний кейс.",
       "work.w1.a": "Precision-медицина у форматі телемедицини.",
       "work.w1.d": "Allen — ШІ-асистент, що перетворює панель аналізів на план.",
       "work.w2.a": "Нью-йоркський оптик, працює з 1971 року.",
@@ -190,6 +193,9 @@
       "work.w6.d": "Inbox, командний чат і «Мій огляд».",
       "work.w7.a": "Адмінпанель GreenCity — екоплатформи для звичок і місцевих ініціатив.",
       "work.w7.d": "Один сайдбар, один тулбар, одна граматика таблиць — повторені в 10 розділах.",
+      "work.w8.a": "ШІ-інструмент, що тримає локальний бізнес помітним у мережі.",
+      "work.w8.d": "Продуктове відео: анімація інтерфейсу й екранів, десктопна та мобільна версії.",
+      "work.play": "Увімкнути відео CATTIX",
       "svc.more": "Повний перелік послуг — друк, графіка, вивіски",
       "svc.t1": "Логотип",
       "svc.p1": "Знак і назва у формі, яку легко запамʼятати і яка працює в будь-якому розмірі — від іконки в телефоні до вивіски.",
@@ -425,6 +431,17 @@
     reveals.forEach(el => el.classList.add("in"));
   }
   $("#yr").textContent = new Date().getFullYear();
+
+  /* ===== Картка з відео: наведення вмикає, дотик — по кліку ===== */
+  $$(".wc-video").forEach(card => {
+    const v = card.querySelector("video");
+    if (!v) return;
+    const play = () => { v.play().then(() => card.classList.add("playing")).catch(() => {}); };
+    const stop = () => { v.pause(); card.classList.remove("playing"); };
+    card.addEventListener("pointerenter", e => { if (e.pointerType !== "touch" && !RM) play(); });
+    card.addEventListener("pointerleave", stop);
+    card.addEventListener("click", () => { v.paused ? play() : stop(); });
+  });
 
   setLang(initialLang(), false);
 })();
