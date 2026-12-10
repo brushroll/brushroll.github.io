@@ -213,3 +213,24 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .steps4.in .st-n{--cut-stroke:var(--ink)}
 /* clip-path зрізає і box-shadow — підняття візитівки лишаємо через drop-shadow */
 .fig-id .card{box-shadow:none;filter:drop-shadow(0 18px 22px rgba(30,29,40,.45))}
+
+/* ───────── Коса лінія: прив'язка до border-box (як у styles.css) ───────── */
+.ds-panel,.st-n,.svc{--cut-bw:1px}
+.ds-panel::after,.st-n::after,.svc::after{inset:calc(-1 * var(--cut-bw,0px))}
+
+/* Картки послуг: справжня обвідка з косою лінією замість розмитого ореолу */
+.svc{position:relative;border-color:var(--line);overflow:visible;--cut-stroke:var(--line);
+  filter:drop-shadow(0 16px 26px rgba(30,29,40,.09))}
+.svc:hover{filter:drop-shadow(0 26px 40px rgba(30,29,40,.14))}
+.svc::after{
+  content:"";position:absolute;pointer-events:none;z-index:2;
+  background:var(--cut-stroke);
+  -webkit-mask:linear-gradient(to bottom right,
+    transparent calc(50% - var(--cw,1px)),#000 calc(50% - var(--cw,1px)),
+    #000 calc(50% + var(--cw,1px)),transparent calc(50% + var(--cw,1px)))
+    right bottom/var(--c) var(--c) no-repeat;
+  mask:linear-gradient(to bottom right,
+    transparent calc(50% - var(--cw,1px)),#000 calc(50% - var(--cw,1px)),
+    #000 calc(50% + var(--cw,1px)),transparent calc(50% + var(--cw,1px)))
+    right bottom/var(--c) var(--c) no-repeat;
+}
