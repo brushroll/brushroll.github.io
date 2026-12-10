@@ -587,3 +587,41 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
 .dark .lvl,.dark .area{box-shadow:none;--cut-stroke:rgba(255,255,255,.14);
   filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
 .dark .step-n{--cut-stroke:var(--on-dark)}
+
+/* ───────── Коса лінія: прив'язка до border-box ─────────
+   inset:0 у псевдоелемента рахується від padding-box, а clip-path — від border-box.
+   Через це смужка з'їжджала всередину на товщину обвідки й не різалася навпіл.
+   Зсуваємо псевдо назовні рівно на --cut-bw, щоб його кут збігся з кутом зрізу. */
+.st,.chip,.step-n,.lvl,.area{--cut-bw:1px}
+.st.on{--cut-bw:1.5px}
+.lvl{overflow:visible}          /* вміст уже обрізає clip-path */
+.area{position:relative}
+.st::after,.chip::after,.step-n::after,.lvl::before,.area::after{
+  inset:calc(-1 * var(--cut-bw,0px));
+}
+/* вибрані стани: обвідка 1.5px — і лінія на зрізі така сама */
+.lvl:has(input:checked),.dark .lvl:has(input:checked),.chip:has(input:checked){
+  border-width:1.5px;--cut-bw:1.5px;--cw:1.5px}
+
+/* ───────── Банер з відео: ліва частина має глушити кадр під текстом ─────────
+   Відео яскравіше за фото, тому самого градієнта мало: під текстом ще й розмиваємо. */
+.bnr:has(video)::after{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  -webkit-backdrop-filter:blur(28px) saturate(.82) brightness(.6);
+  backdrop-filter:blur(28px) saturate(.82) brightness(.6);
+  -webkit-mask-image:linear-gradient(90deg,#000 0 44%,rgba(0,0,0,0) 76%);
+  mask-image:linear-gradient(90deg,#000 0 44%,rgba(0,0,0,0) 76%);
+}
+.bnr:has(video)::before{
+  background:linear-gradient(90deg,rgba(8,12,28,.9) 0%,rgba(8,12,28,.74) 42%,
+    rgba(8,12,28,.3) 72%,rgba(8,12,28,0) 100%);
+}
+@media (max-width:700px){
+  .bnr:has(video)::after{
+    -webkit-mask-image:linear-gradient(0deg,#000 0 48%,rgba(0,0,0,0) 82%);
+    mask-image:linear-gradient(0deg,#000 0 48%,rgba(0,0,0,0) 82%);
+  }
+  .bnr:has(video)::before{
+    background:linear-gradient(0deg,rgba(8,12,28,.94) 0%,rgba(8,12,28,.8) 46%,rgba(8,12,28,.14) 82%);
+  }
+}
