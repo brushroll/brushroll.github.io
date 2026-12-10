@@ -288,3 +288,8 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){
   .wc,.wc:hover,.wc-img img,.wc:hover .wc-img img{transform:none;transition:none}
 }
+
+/* Кейс без опублікованої сторінки: картка показується, але не клікається */
+.wc-static{cursor:default}
+.wc-static:hover{transform:none;filter:drop-shadow(0 16px 26px rgba(30,29,40,.09))}
+.wc-static:hover .wc-img img{transform:none}
