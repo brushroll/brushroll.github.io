@@ -151,7 +151,7 @@ window.T = {
     "brand.cta": "See the design studio",
 
     "sp.aPhoto": "Our artist painting a mural on a facade and a concrete pillar",
-    "sp.kicker": "Where we paint",
+    "sp.kicker": "What we paint on",
     "sp.title": "Any wall can be a <em>backdrop</em>",
     "sp.home": "Flats and houses",
     "sp.homeD": "Living room, bedroom, hallway, staircase.",
@@ -360,7 +360,7 @@ window.T = {
     "brand.cta": "Перейти до дизайн-студії",
 
     "sp.aPhoto": "Наш художник розписує фасад і бетонну колону",
-    "sp.kicker": "Де ми малюємо",
+    "sp.kicker": "На чому малюємо",
     "sp.title": "Кожна стіна може стати <em>тлом</em>",
     "sp.home": "Квартири й будинки",
     "sp.homeD": "Вітальня, спальня, коридор, сходи.",
