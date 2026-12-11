@@ -370,3 +370,7 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 @media (max-width:640px){
   .sb-cols{grid-template-columns:1fr;gap:24px}
 }
+
+/* Книга знака Atlas — аркуші A4, не 16:9 */
+.cx-sheet .cx-media{aspect-ratio:16/11}
+.cx-ab{margin-top:clamp(26px,3vw,40px)}
