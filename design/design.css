@@ -352,8 +352,8 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 
 /* ───────── Банер послуг: два ролики + усі напрями ───────── */
 .svc-banner{overflow:hidden;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
-.sb-media{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
-.sb-v{position:relative;aspect-ratio:16/10;cursor:pointer;
+.sb-media{display:block}
+.sb-v{position:relative;aspect-ratio:16/9;cursor:pointer;
   background:linear-gradient(150deg,#E4EBFF 0%,#EEE8FF 100%)}
 .sb-v video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .sb-cap{position:absolute;left:12px;top:12px;z-index:3;padding:6px 11px;border-radius:999px;
@@ -368,6 +368,5 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
   .sb-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .sb-media{grid-template-columns:1fr}
   .sb-cols{grid-template-columns:1fr;gap:24px}
 }
