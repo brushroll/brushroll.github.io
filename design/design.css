@@ -380,3 +380,6 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .logo:hover .logo-lockup{transform:scale(1.04)}
 .logo .logo-tag{display:block;align-self:center}
 @media (max-width:860px){ .logo-lockup{height:32px} .logo .logo-tag{display:none} }
+
+/* Футер: світлий локап Rozmai */
+.ftr-lockup{display:block;width:clamp(200px,38vw,430px);height:auto}
