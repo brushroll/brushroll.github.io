@@ -374,3 +374,9 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 /* Книга знака Atlas — аркуші A4, не 16:9 */
 .cx-sheet .cx-media{aspect-ratio:16/11}
 .cx-ab{margin-top:clamp(26px,3vw,40px)}
+
+/* Логотип Rozmai: локап + підпис студії */
+.logo-lockup{display:block;height:40px;width:auto;flex:none;transition:transform .6s var(--ease)}
+.logo:hover .logo-lockup{transform:scale(1.04)}
+.logo .logo-tag{display:block;align-self:center}
+@media (max-width:860px){ .logo-lockup{height:32px} .logo .logo-tag{display:none} }
