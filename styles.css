@@ -625,3 +625,8 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
     background:linear-gradient(0deg,rgba(8,12,28,.94) 0%,rgba(8,12,28,.8) 46%,rgba(8,12,28,.14) 82%);
   }
 }
+
+/* Логотип Rozmai: один локап замість знака й напису */
+.logo-lockup{display:block;height:42px;width:auto;flex:none;transition:transform .6s var(--ease)}
+.logo:hover .logo-lockup{transform:scale(1.04)}
+@media (max-width:860px){ .logo-lockup{height:34px} }
