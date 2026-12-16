@@ -400,3 +400,21 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .id-tile figcaption b{display:block;font-weight:600;color:var(--ink)}
 @media (max-width:1000px){ .id-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){ .id-grid{grid-template-columns:1fr} }
+
+/* Дев'ять банерів запуску — рівна сітка, не купа */
+.cre-wrap{margin-top:clamp(18px,2vw,28px)}
+.cre-cap{margin:0 0 12px;font:400 14px/1.45 var(--f-body);color:var(--ink-2)}
+.cre-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.cre-grid img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+@media (max-width:1000px){ .cre-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px} }
+
+/* Соцмережі й сайт — три плитки */
+.id-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){ .id-grid-3{grid-template-columns:1fr} }
+
+/* Стіна клієнтів */
+.cl-wall{margin:clamp(30px,3.4vw,48px) 0 0}
+.cl-wall img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.cl-wall figcaption{padding-top:12px;font:400 14px/1.45 var(--f-body);color:var(--ink-2)}
+.cre-vid{margin:14px 0 0;max-width:230px}
+.cre-vid .cx-media{aspect-ratio:4/5}
