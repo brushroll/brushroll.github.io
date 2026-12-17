@@ -4,7 +4,7 @@
 
   /* ===== Налаштування — ті самі контакти, що в ../app.js (міняй в обох місцях) ===== */
   const CONFIG = {
-    brand: "Brushroll",          // назва (лого не міняємо)
+    brand: "Rozmai",          // назва (лого не міняємо)
     email: "mryndzak38@gmail.com",    // куди приходять заявки
     telegram: "MykhailoRyndzak",                     // нік без @; порожньо — сховано
     whatsapp: "+380508768859"                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
@@ -57,7 +57,7 @@
       "nav.work": "Work",
       "work.kicker": "Selected work",
       "work.title": "Projects that <em>shipped</em>",
-      "work.sub": "Websites for clients in the US. The card with a link opens the full case study.",
+      "work.sub": "Three sites for clients in the US: a pharmacy network, specialist booking and telehealth.",
       "work.w1.a": "A 503A and 503B pharmacy network — one account for clinics and telehealth teams.",
       "work.w1.d": "Website: 7 desktop templates, 5 mobile, three audiences.",
       "work.w2.a": "Patients book a specialist with no referral, at one transparent price.",
@@ -173,7 +173,7 @@
       "nav.work": "Роботи",
       "work.kicker": "Вибрані роботи",
       "work.title": "Проєкти, <em>які пішли в роботу</em>",
-      "work.sub": "Сайти для клієнтів зі США. Картка з посиланням веде до повного кейсу.",
+      "work.sub": "Три сайти для клієнтів зі США: мережа аптек, запис до лікаря й телемедицина.",
       "work.w1.a": "Мережа аптек 503A і 503B — один акаунт для клінік і телемед-команд.",
       "work.w1.d": "Сайт: 7 десктопних шаблонів, 5 мобільних, три групи аудиторії.",
       "work.w2.a": "Пацієнт записується до спеціаліста без скерування, за однією прозорою ціною.",
