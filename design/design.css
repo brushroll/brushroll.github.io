@@ -327,13 +327,15 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
   .sb-cols{grid-template-columns:1fr;gap:24px}
 }
 
-/* Логотип Rozmai */
-.logo-lockup{display:block;height:40px;width:auto;flex:none;transition:transform .6s var(--ease)}
-.logo:hover .logo-lockup{transform:scale(1.04)}
-@media (max-width:860px){ .logo-lockup{height:32px} }
+/* Імʼя замість логотипа */
+.logo-name{text-transform:none;letter-spacing:-.018em;font-size:22px;
+  transition:opacity .4s var(--ease)}
+.logo:hover .logo-name{opacity:.62}
+@media (max-width:860px){ .logo-name{font-size:19px} }
 
-/* Футер: світлий локап Rozmai */
-.ftr-lockup{display:block;width:clamp(200px,38vw,430px);height:auto}
+/* Футер: імʼя великим накресленням */
+.ftr-name{display:block;text-transform:none;font:300 clamp(40px,8vw,104px)/1 var(--f-display);
+  letter-spacing:-.03em;color:var(--paper)}
 
 
 /* ===== Перегляд кейсу: поп-ап із прокруткою ===== */

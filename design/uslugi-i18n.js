@@ -3,12 +3,12 @@
 window.T_EXTRA = {
   pl: {
     "meta.title": "{brand} — usługi projektowe: marka, strony www, druk i grafika",
-    "meta.desc": "Logo i identyfikacja wizualna, strony internetowe, materiały do druku i grafika cyfrowa dla małych firm. Wrocław i zdalnie. Wycena po krótkiej rozmowie."
+    "meta.desc": "Logo i identyfikacja wizualna, strony internetowe, materiały do druku i grafika cyfrowa dla małych firm. Pracujemy zdalnie. Wycena po krótkiej rozmowie."
   },
 
   en: {
     "meta.title": "{brand} — design services: brand, websites, print and digital graphics",
-    "meta.desc": "Logo and visual identity, websites, print materials and digital graphics for small businesses. Wrocław and remote. Quote after a short call.",
+    "meta.desc": "Logo and visual identity, websites, print materials and digital graphics for small businesses. We work remotely. Quote after a short call.",
 
     "u.hero.k": "Services",
     "u.hero.t": "Everything your business shows the world — <em>in one style</em>",
@@ -121,7 +121,7 @@ window.T_EXTRA = {
 
   uk: {
     "meta.title": "{brand} — дизайн-послуги: бренд, сайти, друк і цифрова графіка",
-    "meta.desc": "Логотип і візуальна айдентика, сайти, матеріали для друку та цифрова графіка для малого бізнесу. Вроцлав і віддалено. Оцінка після короткої розмови.",
+    "meta.desc": "Логотип і візуальна айдентика, сайти, матеріали для друку та цифрова графіка для малого бізнесу. Працюємо віддалено. Оцінка після короткої розмови.",
 
     "u.hero.k": "Послуги",
     "u.hero.t": "Усе, що компанія показує назовні — <em>в одному стилі</em>",

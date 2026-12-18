@@ -4,7 +4,7 @@
 
   /* ===== Налаштування — ті самі контакти, що в ../app.js (міняй в обох місцях) ===== */
   const CONFIG = {
-    brand: "Rozmai",          // назва (лого не міняємо)
+    brand: "Mykhailo Ryndzak",   // імʼя у шапці, футері й копірайті
     email: "mryndzak38@gmail.com",    // куди приходять заявки
     telegram: "MykhailoRyndzak",                     // нік без @; порожньо — сховано
     whatsapp: "+380508768859"                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
@@ -23,8 +23,8 @@
   };
   const T = {
     pl: {
-      "meta.title": "{brand} — studio projektowe: logo, identyfikacja, strony www",
-      "meta.desc": "Projektujemy logo, identyfikację wizualną i strony internetowe dla małych firm. Wrocław i zdalnie. Wycena po krótkiej rozmowie.",
+      "meta.title": "{brand} — logo, identyfikacja wizualna, strony www",
+      "meta.desc": "Projektujemy logo, identyfikację wizualną i strony internetowe dla małych firm. Pracujemy zdalnie. Wycena po krótkiej rozmowie.",
       "menu.close": "Zamknij menu",
       "form.need": "Potrzebuję",
       "form.subject": "Projekt graficzny — zapytanie od {name}",
@@ -32,8 +32,8 @@
       "form.err": "Podaj imię i kontakt, żebyśmy mogli odpowiedzieć."
     },
     en: {
-      "meta.title": "{brand} — design studio: logos, brand identity, websites",
-      "meta.desc": "We design logos, visual identities and websites for small businesses. Wrocław and remote. Quote after a short call.",
+      "meta.title": "{brand} — logos, brand identity, websites",
+      "meta.desc": "We design logos, visual identities and websites for small businesses. We work remotely. Quote after a short call.",
       "menu.open": "Open menu",
       "menu.close": "Close menu",
       "lang.label": "Site language",
@@ -45,7 +45,7 @@
       "nav.contact": "Contact",
       "nav.murals": "Murals &amp; paintings",
       "cta.short": "Discuss a project",
-      "hero.kicker": "Design studio · Wrocław",
+      "hero.kicker": "Brand and web design",
       "hero.title": "A logo, identity and <em>website</em> that work for your brand",
       "hero.lead": "We design the mark, the colours and the website as one consistent system — so people recognise your business on a sign, a phone screen and a business card.",
       "hero.cta2": "See services",
@@ -131,13 +131,13 @@
       "faq.q5": "Will the website work on phones?",
       "faq.a5": "Yes. We design for phones first, then extend the layout to tablet and desktop.",
       "faq.q6": "Do you work remotely?",
-      "faq.a6": "Yes. We are based in Wrocław, but the whole project can run online: video calls, presentations and files over the internet.",
+      "faq.a6": "Yes. The whole project runs online: video calls, presentations and files over the internet.",
       "contact.kicker": "Contact",
       "contact.title": "Tell us about your <em>brand</em>",
       "contact.sub": "Write what you do and what you need — we’ll reply with questions and a suggested time for a call.",
       "contact.email": "Email",
-      "contact.city": "City",
-      "contact.cityV": "Wrocław · we also work remotely",
+      "contact.city": "Work",
+      "contact.cityV": "Remote — with clients in Europe and the US",
       "form.kind": "What do you need?",
       "form.kId": "Identity",
       "form.name": "Name",
@@ -156,8 +156,8 @@
       "footer.more": "Murals and paintings for your walls"
     },
     uk: {
-      "meta.title": "{brand} — дизайн-студія: логотипи, айдентика, сайти",
-      "meta.desc": "Проєктуємо логотипи, візуальну айдентику та сайти для малого бізнесу. Вроцлав і віддалено. Ціна — після короткої розмови.",
+      "meta.title": "{brand} — логотипи, айдентика, сайти",
+      "meta.desc": "Проєктуємо логотипи, візуальну айдентику та сайти для малого бізнесу. Працюємо віддалено. Ціна — після короткої розмови.",
       "menu.open": "Відкрити меню",
       "menu.close": "Закрити меню",
       "lang.label": "Мова сторінки",
@@ -169,7 +169,7 @@
       "nav.contact": "Контакт",
       "nav.murals": "Розпис і картини",
       "cta.short": "Обговорити проєкт",
-      "hero.kicker": "Дизайн-студія · Вроцлав",
+      "hero.kicker": "Дизайн бренду та сайтів",
       "hero.title": "Логотип, айдентика й <em>сайт</em>, які працюють на ваш бренд",
       "hero.lead": "Проєктуємо знак, кольори й сайт як одну цілісну систему — щоб вашу компанію впізнавали на вивісці, в телефоні й на візитівці.",
       "hero.cta2": "Переглянути послуги",
@@ -255,13 +255,13 @@
       "faq.q5": "Чи працюватиме сайт на телефоні?",
       "faq.a5": "Так. Спершу проєктуємо під телефон, а потім розширюємо макет на планшет і компʼютер.",
       "faq.q6": "Ви працюєте віддалено?",
-      "faq.a6": "Так. Ми у Вроцлаві, але весь проєкт можна провести онлайн: відеодзвінки, презентації та файли через інтернет.",
+      "faq.a6": "Так. Весь проєкт проводимо онлайн: відеодзвінки, презентації та файли через інтернет.",
       "contact.kicker": "Контакт",
       "contact.title": "Розкажіть про свій <em>бренд</em>",
       "contact.sub": "Напишіть, чим займаєтеся і що вам потрібно, — відповімо з питаннями та запропонуємо час для розмови.",
       "contact.email": "E-mail",
-      "contact.city": "Місто",
-      "contact.cityV": "Вроцлав · працюємо й віддалено",
+      "contact.city": "Робота",
+      "contact.cityV": "Віддалено — з клієнтами в Європі та США",
       "form.kind": "Що вам потрібно?",
       "form.kId": "Айдентика",
       "form.name": "Імʼя",
