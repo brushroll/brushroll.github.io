@@ -288,11 +288,6 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
   .wc,.wc:hover,.wc-img img,.wc:hover .wc-img img{transform:none;transition:none}
 }
 
-/* Кейс без опублікованої сторінки: картка показується, але не клікається */
-.wc-static{cursor:default}
-.wc-static:hover{transform:none;filter:drop-shadow(0 16px 26px rgba(30,29,40,.09))}
-.wc-static:hover .wc-img img{transform:none}
-
 .wc-play{position:absolute;left:12px;bottom:12px;width:42px;height:42px;z-index:3;
   display:grid;place-items:center;padding:0;border:0;cursor:pointer;color:#fff;
   background:rgba(18,17,26,.56);
@@ -340,3 +335,61 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 /* Футер: світлий локап Rozmai */
 .ftr-lockup{display:block;width:clamp(200px,38vw,430px);height:auto}
 
+
+/* ===== Перегляд кейсу: поп-ап із прокруткою ===== */
+button.wc{font:inherit;text-align:left;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.wc-go{display:inline-flex;align-items:center;gap:8px;margin-top:15px;
+  font-size:.9rem;font-weight:600;color:var(--accent)}
+.wc-go::after{content:"";width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:var(--arr) center/contain no-repeat;mask:var(--arr) center/contain no-repeat;
+  transition:transform .4s var(--ease)}
+.wc:hover .wc-go::after,.wc:focus-visible .wc-go::after{transform:translateX(4px)}
+
+.cs{position:fixed;inset:0;z-index:120;display:grid;align-items:stretch;
+  padding:clamp(0px,2.4vw,32px);
+  background:rgba(14,13,22,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  opacity:0;transition:opacity .34s var(--ease)}
+.cs[hidden]{display:none}
+.cs.on{opacity:1}
+.cs-sheet{position:relative;display:flex;flex-direction:column;overflow:hidden;
+  width:min(1180px,100%);margin:0 auto;background:var(--paper);
+  transform:translateY(16px) scale(.985);opacity:.5;
+  transition:transform .42s var(--ease),opacity .42s var(--ease)}
+.cs.on .cs-sheet{transform:none;opacity:1}
+
+.cs-bar{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:14px;
+  padding:13px clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line);background:var(--paper)}
+.cs-ttl{display:flex;align-items:baseline;gap:12px;min-width:0;margin:0;
+  font-weight:650;letter-spacing:-.01em}
+.cs-ttl span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-num{flex:none;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.cs-x{margin-left:auto;flex:none;width:40px;height:40px;display:grid;place-items:center;
+  padding:0;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  transition:background .3s var(--ease),color .3s var(--ease)}
+.cs-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.cs-x:hover{background:var(--ink);color:#fff}
+.cs-x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cs-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.cs-prog i{display:block;height:100%;width:0;background:var(--grad)}
+
+.cs-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:var(--soft)}
+.cs-scroll:focus{outline:none}
+.cs-slides{display:flex;flex-direction:column}
+.cs-slides img{display:block;width:100%;height:auto;background:var(--stone)}
+.cs-end{margin:0;padding:32px 20px 44px;text-align:center;color:var(--muted);font-size:.92rem;
+  background:var(--paper);border-top:1px solid var(--line)}
+
+html.cs-lock,html.cs-lock body{overflow:hidden}
+html.cs-lock body{padding-right:var(--sbw,0px)}
+
+@media (max-width:700px){
+  .cs{padding:0}
+  .cs-bar{padding:10px 12px;gap:10px}
+  .cs-ttl{font-size:.96rem;gap:9px}
+  .cs-x{width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cs,.cs-sheet,.cs.on .cs-sheet{transition:none;transform:none}
+  .wc:hover .wc-go::after{transform:none}
+}

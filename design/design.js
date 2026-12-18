@@ -58,6 +58,9 @@
       "work.kicker": "Selected work",
       "work.title": "Projects that <em>shipped</em>",
       "work.sub": "Three sites for clients in the US: a pharmacy network, specialist booking and telehealth.",
+      "work.open": "View the case",
+      "case.close": "Close",
+      "case.end": "End of the case study",
       "work.w1.a": "A 503A and 503B pharmacy network — one account for clinics and telehealth teams.",
       "work.w1.d": "Website: 7 desktop templates, 5 mobile, three audiences.",
       "work.w2.a": "Patients book a specialist with no referral, at one transparent price.",
@@ -174,6 +177,9 @@
       "work.kicker": "Вибрані роботи",
       "work.title": "Проєкти, <em>які пішли в роботу</em>",
       "work.sub": "Три сайти для клієнтів зі США: мережа аптек, запис до лікаря й телемедицина.",
+      "work.open": "Переглянути кейс",
+      "case.close": "Закрити",
+      "case.end": "Кінець кейсу",
       "work.w1.a": "Мережа аптек 503A і 503B — один акаунт для клінік і телемед-команд.",
       "work.w1.d": "Сайт: 7 десктопних шаблонів, 5 мобільних, три групи аудиторії.",
       "work.w2.a": "Пацієнт записується до спеціаліста без скерування, за однією прозорою ціною.",
@@ -434,6 +440,94 @@
     card.addEventListener("pointerleave", stop);
     card.addEventListener("click", () => { v.paused ? play() : stop(); });
   });
+
+
+  /* ===== Перегляд кейсу: поп-ап, у якому гортається весь дек ===== */
+  const CASES = {
+    ironsail: { name: "Ironsail Pharma", dir: "img/case/ironsail", s: ["1400x1084", "1400x1300", "1400x1096", "1400x947", "1400x1477", "1400x1427", "1400x947", "1400x727", "1400x854", "1400x947", "1400x879", "1400x1514", "1400x802", "1400x805", "1400x977", "1400x540"] },
+    uberdoc: { name: "UberDoc", dir: "img/case/uberdoc", s: ["1400x933", "1400x452", "1400x781", "1400x788", "1400x788", "1400x933", "1400x2036", "1400x949", "1400x1890", "1400x839", "1400x1901", "1400x1199", "1400x1364", "1400x933", "1400x2212", "1400x933", "1400x809", "1400x1050", "1400x933"] },
+    vitabella: { name: "Vita Bella Health", dir: "img/case/vitabella", s: ["1400x1050", "1400x867", "1400x1423", "1400x859", "1400x1910", "1400x1050", "1400x1237", "1400x1050", "1400x1021", "1400x1017", "1400x1199", "1400x1050", "1400x936", "1400x1050", "1400x969", "1400x1061", "1400x933", "1400x730"] }
+  };
+  const cs = $("#case-view");
+  if (cs) {
+    const sheet  = cs.querySelector(".cs-sheet");
+    const bag    = cs.querySelector(".cs-slides");
+    const nameEl = cs.querySelector("#cs-name");
+    const numEl  = cs.querySelector(".cs-num");
+    const prog   = cs.querySelector(".cs-prog i");
+    const scroll = cs.querySelector(".cs-scroll");
+    const xBtn   = cs.querySelector(".cs-x");
+    let back = null, total = 0;
+
+    const build = key => {
+      const c = CASES[key];
+      bag.textContent = "";
+      total = c.s.length;
+      c.s.forEach((dim, i) => {
+        const d = dim.split("x");
+        const img = new Image();
+        img.width = d[0]; img.height = d[1];
+        img.alt = c.name + " — " + (i + 1) + "/" + total;
+        img.decoding = "async";
+        if (i > 1) img.loading = "lazy";
+        img.src = c.dir + "/" + String(i + 1).padStart(2, "0") + ".jpg";
+        bag.appendChild(img);
+      });
+      nameEl.textContent = c.name;
+      numEl.textContent = "1 / " + total;
+    };
+
+    const onScroll = () => {
+      const max = scroll.scrollHeight - scroll.clientHeight;
+      prog.style.width = (max > 0 ? (scroll.scrollTop / max) * 100 : 0) + "%";
+      const mid = scroll.scrollTop + scroll.clientHeight * 0.35;
+      let n = 1;
+      const kids = bag.children;
+      for (let i = 0; i < kids.length; i++) if (kids[i].offsetTop <= mid) n = i + 1;
+      if (max > 0 && scroll.scrollTop >= max - 4) n = total;   // у самому низу — останній слайд
+      numEl.textContent = n + " / " + total;
+    };
+
+    const close = () => {
+      cs.classList.remove("on");
+      const done = () => { cs.hidden = true; bag.textContent = ""; };
+      RM ? done() : setTimeout(done, 360);
+      document.documentElement.classList.remove("cs-lock");
+      if (back) back.focus();
+    };
+
+    const open = key => {
+      if (!CASES[key]) return;
+      back = document.activeElement;
+      build(key);
+      cs.hidden = false;
+      scroll.scrollTop = 0;
+      prog.style.width = "0%";
+      document.documentElement.style.setProperty("--sbw",
+        (window.innerWidth - document.documentElement.clientWidth) + "px");
+      document.documentElement.classList.add("cs-lock");
+      void cs.offsetWidth;            // змушуємо перерахунок, щоб перехід програвся
+      cs.classList.add("on");
+      xBtn.focus();
+    };
+
+    $$("[data-case]").forEach(b => b.addEventListener("click", () => open(b.dataset.case)));
+    xBtn.addEventListener("click", close);
+    cs.addEventListener("mousedown", e => { if (!sheet.contains(e.target)) close(); });
+    scroll.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (cs.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key === "Home") { e.preventDefault(); scroll.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); return; }
+      if (e.key === "End")  { e.preventDefault(); scroll.scrollTo({ top: scroll.scrollHeight, behavior: RM ? "auto" : "smooth" }); return; }
+      if (e.key === "Tab") {
+        const f = [xBtn, scroll];
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+  }
 
   setLang(initialLang(), false);
 })();

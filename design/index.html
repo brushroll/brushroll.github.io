@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Quicksand:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../img/hero-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="../styles.css?v=20261218">
-  <link rel="stylesheet" href="design.css?v=20261218">
+  <link rel="stylesheet" href="../styles.css?v=20261218b">
+  <link rel="stylesheet" href="design.css?v=20261218b">
   <script>
     document.documentElement.classList.add("js");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("rm");
@@ -176,30 +176,33 @@
           <p class="sub" data-i18n="work.sub">Trzy serwisy dla klientów z USA: sieć aptek, umawianie wizyt i telemedycyna.</p>
         </header>
         <div class="wgrid">
-          <article class="wc wc-static" data-reveal>
+          <button type="button" class="wc" data-case="ironsail" data-reveal>
             <span class="wc-img"><img src="img/work/ironsail.jpg" alt="Ironsail Pharma" width="1200" height="750" loading="lazy" decoding="async"></span>
             <span class="wc-body">
               <span class="wc-name">Ironsail Pharma</span>
               <span class="wc-about" data-i18n="work.w1.a">Sieć aptek 503A i 503B — jedno konto dla klinik i zespołów telemedycznych.</span>
               <span class="wc-did" data-i18n="work.w1.d">Strona: 7 szablonów desktopowych, 5 mobilnych, trzy grupy odbiorców.</span>
+              <span class="wc-go" data-i18n="work.open">Zobacz projekt</span>
             </span>
-          </article>
-          <article class="wc wc-static" data-reveal>
+          </button>
+          <button type="button" class="wc" data-case="uberdoc" data-reveal>
             <span class="wc-img"><img src="img/work/uberdoc.jpg" alt="UberDoc" width="1200" height="750" loading="lazy" decoding="async"></span>
             <span class="wc-body">
               <span class="wc-name">UberDoc</span>
               <span class="wc-about" data-i18n="work.w2.a">Pacjent umawia się do specjalisty bez skierowania, za jedną jawną cenę.</span>
               <span class="wc-did" data-i18n="work.w2.d">Redesign serwisu: strona główna, landing dla lekarzy, szablony miast i specjalizacji.</span>
+              <span class="wc-go" data-i18n="work.open">Zobacz projekt</span>
             </span>
-          </article>
-          <article class="wc wc-static" data-reveal>
+          </button>
+          <button type="button" class="wc" data-case="vitabella" data-reveal>
             <span class="wc-img"><img src="img/work/vitabella.jpg" alt="Vita Bella Health" width="1200" height="750" loading="lazy" decoding="async"></span>
             <span class="wc-body">
               <span class="wc-name">Vita Bella Health</span>
               <span class="wc-about" data-i18n="work.w3.a">Telemedycyna hormonalna w modelu członkowskim.</span>
               <span class="wc-did" data-i18n="work.w3.d">Redesign strona po stronie: dziesięć typów stron w jednym systemie.</span>
+              <span class="wc-go" data-i18n="work.open">Zobacz projekt</span>
             </span>
-          </article>
+          </button>
         </div>
       </div>
     </section>
@@ -285,6 +288,23 @@
     </div>
   </footer>
 
-  <script src="design.js?v=20261218"></script>
+  <!-- Перегляд кейсу: усі слайди однією прокруткою -->
+  <div class="cs" id="case-view" hidden role="dialog" aria-modal="true" aria-labelledby="cs-name">
+    <div class="cs-sheet">
+      <div class="cs-bar">
+        <p class="cs-ttl"><span id="cs-name"></span><span class="cs-num"></span></p>
+        <button type="button" class="cs-x" data-i18n-aria="case.close" aria-label="Zamknij">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="cs-prog" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="cs-scroll" tabindex="-1">
+        <div class="cs-slides"></div>
+        <p class="cs-end" data-i18n="case.end">Koniec case study</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="design.js?v=20261218b"></script>
 </body>
 </html>
