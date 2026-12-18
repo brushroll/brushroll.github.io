@@ -393,3 +393,32 @@ html.cs-lock body{padding-right:var(--sbw,0px)}
   .cs,.cs-sheet,.cs.on .cs-sheet{transition:none;transform:none}
   .wc:hover .wc-go::after{transform:none}
 }
+
+/* ===== Рекламні креативи: стрічка, що гортається вбік ===== */
+.crx{margin-top:clamp(26px,3vw,42px);padding-bottom:14px;
+  --inset:max(var(--gut),calc((100vw - 1200px) / 2 + var(--gut)));
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  scroll-padding-left:var(--inset);
+  scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.crx::-webkit-scrollbar{height:8px}
+.crx::-webkit-scrollbar-track{background:transparent}
+.crx::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px}
+.crx::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+.crx-row{display:flex;align-items:stretch;gap:clamp(12px,1.3vw,18px);
+  width:max-content;padding:0 var(--inset)}
+.crt{position:relative;flex:none;margin:0;overflow:hidden;scroll-snap-align:start;
+  height:clamp(300px,33vw,430px);background:var(--soft);border:1px solid var(--line)}
+.crt img,.crt video{display:block;width:auto;height:100%;max-width:none}
+.crt-v{cursor:pointer}
+.crt-v .wc-play{transition:opacity .35s var(--ease),background .3s}
+.crt-v.playing .wc-play{opacity:0;pointer-events:none}
+
+@media (max-width:640px){
+  .crt{height:clamp(240px,58vw,320px)}
+}
+
+/* ===== Процес: лінія не перекреслює номери й доходить рівно до 04 ===== */
+.steps4::before,.steps4::after{z-index:0;height:2px;top:27px;
+  right:calc((100% - 48px) / 4 - 28px)}
+.steps4 li{z-index:1}
