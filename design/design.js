@@ -539,17 +539,5 @@
     });
   }
 
-
-  /* ===== Герой: кадри змінюються один за одним ===== */
-  const shots = $$('.ds-shots img');
-  if (shots.length > 1 && !RM) {
-    let i = 0;
-    setInterval(() => {
-      shots[i].classList.remove('on');
-      i = (i + 1) % shots.length;
-      shots[i].classList.add('on');
-    }, 5200);
-  }
-
   setLang(initialLang(), false);
 })();
