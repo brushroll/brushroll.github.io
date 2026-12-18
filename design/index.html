@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Quicksand:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../img/hero-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="../styles.css?v=20261218c">
-  <link rel="stylesheet" href="design.css?v=20261218c">
+  <link rel="stylesheet" href="../styles.css?v=20261218d">
+  <link rel="stylesheet" href="design.css?v=20261218d">
   <script>
     document.documentElement.classList.add("js");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("rm");
@@ -82,7 +82,12 @@
     <section class="ds-hero" aria-labelledby="hero-title">
       <div class="ds-hero-in">
         <div class="ds-card">
-          <img src="../img/hero-studio.jpg" alt="" width="1920" height="1011" decoding="async" fetchpriority="high">
+          <div class="ds-shots" aria-hidden="true">
+            <img class="on" src="../img/hero-studio.jpg" alt="" width="1920" height="1011" decoding="async" fetchpriority="high">
+            <img src="../img/hero-case-1.jpg" alt="" width="1920" height="1011" decoding="async" loading="lazy">
+            <img src="../img/hero-case-2.jpg" alt="" width="1920" height="1011" decoding="async" loading="lazy">
+            <img src="../img/hero-case-3.jpg" alt="" width="1920" height="1011" decoding="async" loading="lazy">
+          </div>
           <div class="ds-copy">
             <p class="bnr-k" data-i18n="hero.kicker">Studio projektowe · Wrocław</p>
             <h1 id="hero-title" data-i18n="hero.title">Logo, identyfikacja i <em>strona</em>, które pracują na Twoją markę</h1>
@@ -337,6 +342,6 @@
     </div>
   </div>
 
-  <script src="design.js?v=20261218c"></script>
+  <script src="design.js?v=20261218d"></script>
 </body>
 </html>
