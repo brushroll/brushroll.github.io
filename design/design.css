@@ -430,38 +430,43 @@ html.cs-lock body{padding-right:var(--sbw,0px)}
   gap:clamp(22px,4vw,56px);margin-bottom:clamp(36px,5vw,64px)}
 .proc-top .sec-head{margin-bottom:0}
 
-.p3d{--w:104px;--h:17px;--dx:52px;--dy:0px;--dz:40px;--cut:19px;--ox:-26px;--oy:56px;
-  width:330px;height:300px;perspective:1200px}
+/* Суцільні сходи: кожна наступна сходинка стоїть на землі й вища за попередню,
+   тож підступінки змикаються — це цілий обʼєкт, а не плити в повітрі. */
+.p3d{--w:78px;--base:26px;--rise:36px;--cut:15px;--ox:22px;--oy:-2px;
+  width:330px;height:300px;perspective:1250px}
 .p3d-sc{position:relative;width:100%;height:100%;transform-style:preserve-3d;
-  transform:translate3d(var(--ox),var(--oy),0) rotateX(var(--tilt,58deg)) rotateZ(var(--spin,-40deg));
+  transform:translate3d(var(--ox),var(--oy),0) rotateX(var(--tilt,56deg)) rotateZ(var(--spin,-42deg));
   transition:transform .8s var(--ease)}
 
-.pl{position:absolute;left:50%;top:50%;width:var(--w);height:var(--w);
+.pl{--hh:calc(var(--base) + var(--i) * var(--rise));
+  position:absolute;left:50%;top:50%;width:var(--w);height:var(--w);
   transform-style:preserve-3d;
-  transform:translate3d(calc(-50% + var(--i) * var(--dx)),
-                        calc(-50% - var(--i) * var(--dy)),
-                        calc(var(--i) * var(--dz) + var(--o,0px)));
-  transition:transform .9s var(--ease),opacity .7s var(--ease)}
+  transform:translate3d(calc(-50% + (var(--i) - 1.5) * var(--w)),-50%,var(--o,0px));
+  transition:transform .8s var(--ease),opacity .6s var(--ease)}
 .pl i{position:absolute;display:block;top:0;left:0}
-/* верх: той самий зріз правого нижнього кута */
-.pl .t{width:var(--w);height:var(--w);transform:translateZ(var(--h));
-  background:color-mix(in srgb,#2A2937,#6F63E2 calc(var(--i) * 14%));
+/* проступ — світліший, зі зрізом правого нижнього кута */
+.pl .t{width:var(--w);height:var(--w);transform:translateZ(var(--hh));
+  background:color-mix(in srgb,#36354A,#6F63E2 calc(var(--i) * 13%));
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
-/* дві бічні грані — темніші, щоб читалася товщина */
-.pl .s{width:var(--w);height:var(--h);transform-origin:0 0;
-  transform:translate3d(0,var(--w),0) rotateX(90deg);background:#15141C}
-.pl .e{width:var(--w);height:var(--h);transform-origin:0 0;
-  transform:translate3d(var(--w),0,0) rotateZ(90deg) rotateX(90deg);background:#201F2B}
+/* підступінок і бічна стінка — від землі до проступу */
+.pl .s{width:var(--w);height:var(--hh);transform-origin:0 0;
+  transform:translate3d(0,var(--w),0) rotateX(90deg);background:#17161F}
+.pl .e{width:var(--w);height:var(--hh);transform-origin:0 0;
+  transform:translate3d(var(--w),0,0) rotateZ(90deg) rotateX(90deg);background:#222131}
+/* задня й ліва стінки — щоб крізь сходи не просвічував фон */
+.pl .n{width:var(--w);height:var(--hh);transform-origin:0 0;
+  transform:rotateX(90deg);background:#1B1A25}
+.pl .we{width:var(--w);height:var(--hh);transform-origin:0 0;
+  transform:rotateZ(90deg) rotateX(90deg);background:#1B1A25}
 /* остання сходинка — акцентна */
 .pl[style*="--i:3"] .t{background:linear-gradient(110deg,#0045E6 0%,#6F63E2 55%,#9C86E4 100%)}
-.pl[style*="--i:3"] .s{background:#0036B4}
-.pl[style*="--i:3"] .e{background:#003FCF}
+.pl[style*="--i:3"] .e{background:#1B2A6B}
 
-html.js:not(.rm) .p3d:not(.in) .pl{--o:-56px;opacity:0}
+html.js:not(.rm) .p3d:not(.in) .pl{--o:-44px;opacity:0}
 .p3d.in .pl{transition-delay:calc(var(--i) * .13s)}
 
 @media (max-width:980px){
   .proc-top{grid-template-columns:1fr;gap:28px}
-  .p3d{margin:0 auto;--w:88px;--h:15px;--dx:44px;--dy:0px;--dz:34px;--cut:16px;--ox:-48px;--oy:46px;
+  .p3d{margin:0 auto;--w:66px;--base:22px;--rise:30px;--cut:13px;--ox:0px;--oy:-2px;
     width:286px;height:252px}
 }
