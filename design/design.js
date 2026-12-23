@@ -539,5 +539,20 @@
     });
   }
 
+
+  /* ===== Процес: сходинки повертаються за курсором ===== */
+  const p3sc = document.querySelector(".p3d-sc"), p3sec = document.getElementById("proces");
+  if (p3sc && p3sec && !RM && matchMedia("(pointer:fine)").matches) {
+    p3sec.addEventListener("pointermove", e => {
+      const r = p3sec.getBoundingClientRect();
+      p3sc.style.setProperty("--spin", (-40 + ((e.clientX - r.left) / r.width - .5) * 17) + "deg");
+      p3sc.style.setProperty("--tilt", (58 - ((e.clientY - r.top) / r.height - .5) * 11) + "deg");
+    });
+    p3sec.addEventListener("pointerleave", () => {
+      p3sc.style.removeProperty("--spin");
+      p3sc.style.removeProperty("--tilt");
+    });
+  }
+
   setLang(initialLang(), false);
 })();

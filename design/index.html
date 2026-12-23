@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Quicksand:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../img/hero-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="../styles.css?v=20261219">
-  <link rel="stylesheet" href="design.css?v=20261219">
+  <link rel="stylesheet" href="../styles.css?v=20261223">
+  <link rel="stylesheet" href="design.css?v=20261223">
   <script>
     document.documentElement.classList.add("js");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("rm");
@@ -242,11 +242,22 @@
     <!-- Як працюємо: чотири кроки з результатом кожного -->
     <section class="sec" id="proces" aria-labelledby="proc-title">
       <div class="wrap">
+        <div class="proc-top">
         <header class="sec-head ds-head" data-reveal>
           <p class="kicker" data-i18n="proc.kicker">Jak pracujemy</p>
           <h2 id="proc-title" data-i18n="proc.title">Cztery kroki od <em>rozmowy</em> do plików</h2>
           <p class="sub" data-i18n="proc.sub">Każdy etap kończy się czymś konkretnym — wiesz, co dostajesz i kiedy.</p>
         </header>
+        <!-- Чотири сходинки в обʼємі: той самий зріз кута, що й на решті блоків -->
+        <div class="p3d" data-reveal aria-hidden="true">
+          <div class="p3d-sc">
+            <div class="pl" style="--i:0"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+            <div class="pl" style="--i:1"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+            <div class="pl" style="--i:2"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+            <div class="pl" style="--i:3"><i class="t"></i><i class="s"></i><i class="e"></i></div>
+          </div>
+        </div>
+        </div>
         <ol class="steps4" data-reveal>
           <li><span class="st-n">01</span><h3 data-i18n="proc.t1">Rozmowa i brief</h3><p data-i18n="proc.p1">Rozmawiamy o firmie, klientach i konkurencji. Ustalamy zakres, termin i cenę — na piśmie, zanim zaczniemy.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o1">Wycena i termin</b></p></li>
           <li><span class="st-n">02</span><h3 data-i18n="proc.t2">Kierunki</h3><p data-i18n="proc.p2">Pokazujemy kilka różnych kierunków od razu w użyciu — na szyldzie, wizytówce i ekranie telefonu.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o2">Kierunki do wyboru</b></p></li>
@@ -337,6 +348,6 @@
     </div>
   </div>
 
-  <script src="design.js?v=20261219"></script>
+  <script src="design.js?v=20261223"></script>
 </body>
 </html>
