@@ -540,6 +540,26 @@
   }
 
 
+  /* ===== Процес: кожен пункт — своя сходинка ===== */
+  const p3 = document.querySelector(".p3d");
+  if (p3) {
+    const plates = [...p3.querySelectorAll(".pl")];
+    document.querySelectorAll(".steps4 li").forEach((li, idx) => {
+      const on = () => {
+        p3.classList.add("picked");
+        plates.forEach((pl, i) => pl.classList.toggle("lit", i === idx));
+      };
+      const off = () => {
+        p3.classList.remove("picked");
+        plates.forEach(pl => pl.classList.remove("lit"));
+      };
+      li.addEventListener("pointerenter", on);
+      li.addEventListener("pointerleave", off);
+      li.addEventListener("focusin", on);
+      li.addEventListener("focusout", off);
+    });
+  }
+
   /* ===== Процес: сходинки повертаються за курсором ===== */
   const p3sc = document.querySelector(".p3d-sc"), p3sec = document.getElementById("proces");
   if (p3sc && p3sec && !RM && matchMedia("(pointer:fine)").matches) {

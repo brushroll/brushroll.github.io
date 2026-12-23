@@ -463,7 +463,17 @@ html.cs-lock body{padding-right:var(--sbw,0px)}
 .pl[style*="--i:3"] .e{background:#1B2A6B}
 
 html.js:not(.rm) .p3d:not(.in) .pl{--o:-44px;opacity:0}
-.p3d.in .pl{transition-delay:calc(var(--i) * .13s)}
+/* сходинка зростає рівно тоді, коли чорніє її номер унизу */
+.p3d.in .pl{transition-delay:calc(var(--i) * .45s)}
+
+/* наведення на пункт підсвічує його сходинку */
+.pl i{transition:background .35s var(--ease)}
+.p3d.picked .pl .t{background:#3A3950}
+.p3d.picked .pl .s{background:#1B1A24}
+.p3d.picked .pl .e{background:#24232F}
+.p3d.picked .pl.lit .t{background:linear-gradient(110deg,#0045E6 0%,#6F63E2 55%,#9C86E4 100%)}
+.p3d.picked .pl.lit .s{background:#0E1A47}
+.p3d.picked .pl.lit .e{background:#1B2A6B}
 
 @media (max-width:980px){
   .proc-top{grid-template-columns:1fr;gap:28px}
