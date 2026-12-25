@@ -4,9 +4,9 @@
 
   /* ===== Налаштування — ті самі контакти, що в ../app.js (міняй в обох місцях) ===== */
   const CONFIG = {
-    brand: "Mykhailo Ryndzak",   // імʼя у шапці, футері й копірайті
+    brand: "Mykhailo Ryndzak",   // імʼя у шапці й футері
+    title: "ROZMAI · Mykhailo Ryndzak",   // повна назва в заголовку вкладки
     email: "mryndzak38@gmail.com",    // куди приходять заявки
-    telegram: "MykhailoRyndzak",                     // нік без @; порожньо — сховано
     whatsapp: "+380508768859"                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
   };
 
@@ -297,7 +297,7 @@
   let lang = "pl";
   function t(key, vars) {
     let s = (T[lang] && T[lang][key]) ?? T.pl[key] ?? "";
-    s = s.replace(/\{brand\}/g, CONFIG.brand);
+    s = s.replace(/\{brand\}/g, CONFIG.title);
     if (vars) s = s.replace(/\{(\w+)\}/g, (m, n) => (n in vars ? vars[n] : m));
     return s;
   }
@@ -424,11 +424,9 @@
 
   /* ===== Контакти ===== */
   $$('[data-cfg="email"]').forEach(a => { a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email; });
-  const tg = CONFIG.telegram.trim().replace(/^@/, ""), wa = CONFIG.whatsapp.replace(/\D/g, "");
-  const tgUrl = "https://t.me/" + encodeURIComponent(tg), waUrl = "https://wa.me/" + wa;
-  $("#c-tg").hidden = !tg;
+  const wa = CONFIG.whatsapp.replace(/\D/g, "");
+  const waUrl = "https://wa.me/" + wa;
   $("#c-wa").hidden = !wa;
-  $$('[data-cfg="telegram"]').forEach(a => { a.href = tgUrl; a.textContent = "@" + tg; });
   $$('[data-cfg="whatsapp"]').forEach(a => { a.href = waUrl; a.textContent = CONFIG.whatsapp; });
   $$("[data-wa]").forEach(e => { e.hidden = !wa; });
 

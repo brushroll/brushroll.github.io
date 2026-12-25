@@ -328,13 +328,14 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 /* Шапка: локап Rozmai · імʼя. Усе в em від .logo, тож масштабується разом.
    Літери Rozmai в локапі стоять на 4% нижче центру картинки — звідси зсув. */
 .hdr .logo{font-size:22px;font-weight:500;gap:.52em}
-.logo-l{display:block;height:2.4em;width:auto;flex:none}
+.logo-l{display:block;height:2.75em;width:auto;flex:none}
 .logo-dot{flex:none;width:.24em;height:.24em;border-radius:50%;background:var(--accent);transform:translateY(.1em)}
 .logo-name{text-transform:none;letter-spacing:-.018em;transform:translateY(.1em);
   transition:opacity .4s var(--ease)}
 .logo:hover .logo-name{opacity:.62}
 @media (max-width:1240px){ .hdr .logo{font-size:18px} }
 @media (max-width:1000px){ .hdr .logo{font-size:clamp(11.5px,3.8vw,21px)} }
+@media (max-width:480px){ .logo-l{height:2.4em} }
 @media (max-width:359px){ .ft-top{gap:32px 16px} .ft-nav a,.ft-ct a{font-size:15px} .hdr-in{gap:10px} .hdr .logo{font-size:11.5px;gap:.4em} .hdr .lang-btn{padding:0 8px} }
 
 /* Футер: лого, меню й контакти рядком, під ними імʼя на всю ширину */
