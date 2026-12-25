@@ -99,6 +99,9 @@
       "x.text": "We also paint murals — your finished mark and brand colours can go on the wall of an office, café or shop.",
       "x.cta": "See murals and paintings",
       "proc.sub": "Every stage ends with something concrete — you know what you get and when.",
+      "box.art": "Packaging design",
+      "box.fold": "Fold the box",
+      "box.turn": "Drag the mock-up to turn it",
       "cre.kicker": "Ad creatives",
       "cre.title": "Ads that <em>stop the scroll</em>",
       "cre.sub": "A set for CATTIX — an AI-driven Google Ads tool. Drag sideways.",
@@ -223,6 +226,9 @@
       "x.text": "Ми також розписуємо стіни — готовий знак і кольори бренду можуть зʼявитися на стіні офісу, кавʼярні чи магазину.",
       "x.cta": "Переглянути розпис і картини",
       "proc.sub": "Кожен етап закінчується чимось конкретним — ви знаєте, що отримаєте і коли.",
+      "box.art": "Дизайн упаковки",
+      "box.fold": "Склади коробку",
+      "box.turn": "Потягни макет, щоб покрутити",
       "cre.kicker": "Рекламні креативи",
       "cre.title": "Реклама, <em>яка зупиняє</em>",
       "cre.sub": "Набір для CATTIX — інструмента Google Ads на AI. Гортайте вбік.",
@@ -540,38 +546,67 @@
   }
 
 
-  /* ===== Процес: кожен пункт — своя сходинка ===== */
-  const p3 = document.querySelector(".p3d");
-  if (p3) {
-    const plates = [...p3.querySelectorAll(".pl")];
-    document.querySelectorAll(".steps4 li").forEach((li, idx) => {
-      const on = () => {
-        p3.classList.add("picked");
-        plates.forEach((pl, i) => pl.classList.toggle("lit", i === idx));
-      };
-      const off = () => {
-        p3.classList.remove("picked");
-        plates.forEach(pl => pl.classList.remove("lit"));
-      };
-      li.addEventListener("pointerenter", on);
-      li.addEventListener("pointerleave", off);
-      li.addEventListener("focusin", on);
-      li.addEventListener("focusout", off);
-    });
-  }
+  /* ===== Упаковка: повзунок складає коробку, перетяг її обертає ===== */
+  const bx = document.querySelector(".bx");
+  if (bx) {
+    const stage = bx.querySelector(".bx-stage"),
+          range = bx.querySelector(".bx-r"),
+          setF  = v => bx.style.setProperty("--f", (v / 100).toFixed(3));
 
-  /* ===== Процес: сходинки повертаються за курсором ===== */
-  const p3sc = document.querySelector(".p3d-sc"), p3sec = document.getElementById("proces");
-  if (p3sc && p3sec && !RM && matchMedia("(pointer:fine)").matches) {
-    p3sec.addEventListener("pointermove", e => {
-      const r = p3sec.getBoundingClientRect();
-      p3sc.style.setProperty("--spin", (-40 + ((e.clientX - r.left) / r.width - .5) * 17) + "deg");
-      p3sc.style.setProperty("--tilt", (58 - ((e.clientY - r.top) / r.height - .5) * 11) + "deg");
+    setF(+range.value);
+    range.addEventListener("input", () => setF(+range.value));
+
+    /* сама збирається, коли доходиш до блока — один раз */
+    let played = false, touched = false;
+    const grab = () => { touched = true; };
+    range.addEventListener("pointerdown", grab);
+    range.addEventListener("keydown", grab);
+
+    const done = () => { range.value = 100; setF(100); };
+    const play = () => {
+      if (played) return;
+      played = true;
+      if (RM) return done();
+      const t0 = performance.now(), dur = 1100;
+      const step = now => {
+        if (touched) return;
+        const k = Math.min(1, (now - t0) / dur),
+              e = 1 - Math.pow(1 - k, 3);          // плавне гальмування
+        range.value = Math.round(e * 100);
+        setF(e * 100);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      range.value = 0; setF(0);
+      requestAnimationFrame(step);
+      /* якщо кадри стали (вкладка у фоні) — коробка все одно складеться */
+      setTimeout(() => { if (!touched && +range.value < 100) done(); }, dur + 500);
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((ents, ob) => {
+        ents.forEach(en => { if (en.isIntersecting) { play(); ob.disconnect(); } });
+      }, { threshold: .4 }).observe(bx);
+    } else play();
+
+    /* обертання: перетяг мишею, пальцем і стрілками з клавіатури */
+    let ty = -32, tx = -13, drag = null;
+    const apply = () => {
+      bx.style.setProperty("--ty", ty.toFixed(1) + "deg");
+      bx.style.setProperty("--tx", tx.toFixed(1) + "deg");
+    };
+    stage.addEventListener("pointerdown", e => {
+      drag = { x: e.clientX, y: e.clientY, ty, tx };
+      stage.setPointerCapture(e.pointerId);
     });
-    p3sec.addEventListener("pointerleave", () => {
-      p3sc.style.removeProperty("--spin");
-      p3sc.style.removeProperty("--tilt");
+    stage.addEventListener("pointermove", e => {
+      if (!drag) return;
+      e.preventDefault();
+      ty = drag.ty + (e.clientX - drag.x) * .55;
+      tx = Math.max(-54, Math.min(16, drag.tx - (e.clientY - drag.y) * .4));
+      apply();
     });
+    const drop = e => { if (drag) { drag = null; stage.releasePointerCapture(e.pointerId); } };
+    stage.addEventListener("pointerup", drop);
+    stage.addEventListener("pointercancel", drop);
   }
 
   setLang(initialLang(), false);
