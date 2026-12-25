@@ -14,13 +14,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://brushroll.github.io/design/">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="icon" href="../img/logo-mark.png?v=4" type="image/png">
+  <link rel="icon" href="img/icon-mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Quicksand:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../img/hero-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="../styles.css?v=20261225">
-  <link rel="stylesheet" href="design.css?v=20261225">
+  <link rel="stylesheet" href="../styles.css?v=20261226">
+  <link rel="stylesheet" href="design.css?v=20261226">
   <script>
     document.documentElement.classList.add("js");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("rm");
@@ -32,7 +32,7 @@
 
   <header class="hdr" id="hdr">
     <div class="hdr-in">
-      <a class="logo" href="#top"><span class="logo-name" data-brand>Mykhailo Ryndzak</span></a>
+      <a class="logo" href="#top"><img class="logo-m" src="img/logo-mark.png" width="38" height="56" alt=""><span class="logo-name" data-brand>Mykhailo Ryndzak</span></a>
       <nav class="nav" aria-label="Menu">
         <a href="#uslugi" data-i18n="nav.services">Usługi</a>
         <a href="#roboty" data-i18n="nav.work">Realizacje</a>
@@ -242,49 +242,24 @@
     <!-- Як працюємо: чотири кроки з результатом кожного -->
     <section class="sec" id="proces" aria-labelledby="proc-title">
       <div class="wrap">
-        <div class="proc-top">
         <header class="sec-head ds-head" data-reveal>
-          <p class="kicker" data-i18n="proc.kicker">Jak pracujemy</p>
-          <h2 id="proc-title" data-i18n="proc.title">Cztery kroki od <em>rozmowy</em> do plików</h2>
-          <p class="sub" data-i18n="proc.sub">Każdy etap kończy się czymś konkretnym — wiesz, co dostajesz i kiedy.</p>
+          <p class="kicker" data-i18n="proc.kicker">Druk i opakowania</p>
+          <h2 id="proc-title" data-i18n="proc.title">Od siatki <em>do pudełka</em></h2>
+          <p class="sub" data-i18n="proc.sub">Tak przygotowujemy opakowanie do druku. Przesuń suwak, a płaski arkusz złoży się w pudełko.</p>
         </header>
-        <!-- Той самий штанцформ, що йде в друк: повзунок складає з нього коробку -->
+        <!-- Сцена WebGL (box3d.js): повзунок веде від креслення до складеної коробки -->
         <figure class="bx" data-reveal>
-          <div class="bx-stage" aria-hidden="true">
-            <div class="bx-sc">
-              <div class="pn fr">
-                <i class="b"></i>
-                <span class="bx-art"><i></i><b data-brand>Mykhailo Ryndzak</b><em data-i18n="box.art">Projekt opakowania</em></span>
-                <div class="fl bot lid"><i class="b"></i><div class="tab"><i class="b"></i></div></div>
-                <div class="pn ri">
-                  <i class="b"></i>
-                  <div class="fl top du"><i class="b"></i></div>
-                  <div class="fl bot du"><i class="b"></i></div>
-                  <div class="pn ba">
-                    <i class="b"></i>
-                    <div class="fl top lid"><i class="b"></i><div class="tab"><i class="b"></i></div></div>
-                    <div class="pn le">
-                      <i class="b"></i>
-                      <div class="fl top du"><i class="b"></i></div>
-                      <div class="fl bot du"><i class="b"></i></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <canvas class="bx-cv" tabindex="0" role="img" data-i18n-aria="box.turn" aria-label="Przeciągnij pudełko, żeby je obrócić"></canvas>
           <figcaption class="bx-ui">
-            <label class="bx-lab" for="bx-r" data-i18n="box.fold">Złóż opakowanie</label>
-            <input id="bx-r" class="bx-r" type="range" min="0" max="100" value="100" step="1" data-i18n-aria="box.fold" aria-label="Złóż opakowanie">
-            <span class="bx-hint" data-i18n="box.turn">Przeciągnij makietę, żeby ją obrócić</span>
+            <span class="bx-cap"><label for="bx-r" data-i18n="box.fold">Złóż pudełko</label><span data-i18n="box.turn">Przeciągnij pudełko, żeby je obrócić</span></span>
+            <input id="bx-r" class="bx-r" type="range" min="0" max="1000" value="1000" step="1">
           </figcaption>
         </figure>
-        </div>
-        <ol class="steps4" data-reveal>
-          <li><span class="st-n">01</span><h3 data-i18n="proc.t1">Rozmowa i brief</h3><p data-i18n="proc.p1">Rozmawiamy o firmie, klientach i konkurencji. Ustalamy zakres, termin i cenę — na piśmie, zanim zaczniemy.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o1">Wycena i termin</b></p></li>
-          <li><span class="st-n">02</span><h3 data-i18n="proc.t2">Kierunki</h3><p data-i18n="proc.p2">Pokazujemy kilka różnych kierunków od razu w użyciu — na szyldzie, wizytówce i ekranie telefonu.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o2">Kierunki do wyboru</b></p></li>
-          <li><span class="st-n">03</span><h3 data-i18n="proc.t3">Dopracowanie</h3><p data-i18n="proc.p3">Wybrany kierunek dopracowujemy razem: kształt, kolory i typografię — aż wszystko się zgadza.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o3">Zatwierdzony projekt</b></p></li>
-          <li><span class="st-n">04</span><h3 data-i18n="proc.t4">Pliki i wdrożenie</h3><p data-i18n="proc.p4">Dostajesz komplet plików i krótką instrukcję. Stronę publikujemy i podpinamy pod Twoją domenę.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o4">Pliki i strona online</b></p></li>
+        <ol class="steps4 steps-bx" data-reveal>
+          <li><button class="st-n" type="button" data-v="0" aria-labelledby="proc-t1">01</button><h3 id="proc-t1" data-i18n="proc.t1">Siatka</h3><p data-i18n="proc.p1">Zaczynamy od wymiarów produktu. Rysujemy siatkę: linie cięcia, bigi, klapki i miejsce na klej.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o1">Siatka w skali 1:1</b></p></li>
+          <li><button class="st-n" type="button" data-v="0.5" aria-labelledby="proc-t2">02</button><h3 id="proc-t2" data-i18n="proc.t2">Grafika i uszlachetnienia</h3><p data-i18n="proc.p2">Projektujemy od razu na siatce, żeby rysunek nie wszedł na big ani pod klej. Folia i tłoczenie idą na osobnych warstwach.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o2">Projekt na siatce</b></p></li>
+          <li><button class="st-n" type="button" data-v="0.75" aria-labelledby="proc-t3">03</button><h3 id="proc-t3" data-i18n="proc.t3">Składanie</h3><p data-i18n="proc.p3">Składamy makietę i sprawdzamy, czy wszystko się schodzi: rysunek na krawędziach, drobny tekst, klapki.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o3">Sprawdzona makieta</b></p></li>
+          <li><button class="st-n" type="button" data-v="1" aria-labelledby="proc-t4">04</button><h3 id="proc-t4" data-i18n="proc.t4">Pliki do druku</h3><p data-i18n="proc.p4">Przygotowujemy PDF: CMYK i Pantone, spady, siatka i uszlachetnienia na osobnych warstwach.</p><p class="st-out"><span data-i18n="proc.res">Efekt</span><b data-i18n="proc.o4">PDF gotowy dla drukarni</b></p></li>
         </ol>
       </div>
     </section>
@@ -370,6 +345,6 @@
     </div>
   </div>
 
-  <script src="design.js?v=20261225"></script>
+  <script src="design.js?v=20261226"></script>
 </body>
 </html>

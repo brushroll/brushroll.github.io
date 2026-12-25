@@ -1,4 +1,4 @@
-/* Сторінка дизайн-студії: мови, меню, контакти, форма. Польські тексти беруться з розмітки. */
+/* Сторінка дизайну: мови, меню, контакти, форма. Польські тексти беруться з розмітки. */
 (function () {
   "use strict";
 
@@ -14,6 +14,8 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
   const RM = root.classList.contains("rm");
+  // та сама версія ?v=…, з якою підключено цей файл: щоб box3d.js не брався зі старого кешу
+  const VER = (/\?.*$/.exec((document.currentScript || {}).src || "") || [""])[0];
 
   /* ===== Тексти ===== */
   const LANGS = {
@@ -98,29 +100,28 @@
       "x.title": "From logo to <em>wall</em>",
       "x.text": "We also paint murals — your finished mark and brand colours can go on the wall of an office, café or shop.",
       "x.cta": "See murals and paintings",
-      "proc.sub": "Every stage ends with something concrete — you know what you get and when.",
-      "box.art": "Packaging design",
+      "proc.sub": "This is how we prepare packaging for print. Move the slider and the flat sheet folds into a box.",
       "box.fold": "Fold the box",
-      "box.turn": "Drag the mock-up to turn it",
+      "box.turn": "Drag the box to turn it",
       "cre.kicker": "Ad creatives",
       "cre.title": "Ads that <em>stop the scroll</em>",
       "cre.sub": "A set for CATTIX — an AI-driven Google Ads tool. Drag sideways.",
       "cre.play": "Play the CATTIX film",
-      "proc.kicker": "How we work",
-      "proc.title": "Four steps from <em>conversation</em> to files",
+      "proc.kicker": "Print and packaging",
+      "proc.title": "From a die-line <em>to a box</em>",
       "proc.res": "Result",
-      "proc.t1": "Conversation and brief",
-      "proc.p1": "We talk about your business, customers and competitors. We agree the scope, timing and price — in writing, before we start.",
-      "proc.o1": "Quote and timeline",
-      "proc.t2": "Directions",
-      "proc.p2": "We show several different directions already in use — on a sign, a business card and a phone screen.",
-      "proc.o2": "Directions to choose from",
-      "proc.t3": "Refinement",
-      "proc.p3": "We refine the chosen direction together: shape, colours and typography — until everything fits.",
-      "proc.o3": "Approved design",
-      "proc.t4": "Files and launch",
-      "proc.p4": "You get a full set of files and a short guide. We publish the website and connect it to your domain.",
-      "proc.o4": "Files and a live website",
+      "proc.t1": "Die-line",
+      "proc.p1": "We start with the product's dimensions and draw the die-line: cuts, creases, flaps and the glue area.",
+      "proc.o1": "Die-line at 1:1 scale",
+      "proc.t2": "Artwork and finishes",
+      "proc.p2": "We design straight on the die-line, so nothing lands on a crease or under the glue. Foil and embossing sit on separate layers.",
+      "proc.o2": "Artwork on the die-line",
+      "proc.t3": "Folding",
+      "proc.p3": "We fold a mock-up and check that everything meets: the drawing at the edges, small text, flaps.",
+      "proc.o3": "Checked mock-up",
+      "proc.t4": "Print files",
+      "proc.p4": "We prepare a PDF with CMYK and Pantone colours, bleed, and the die-line and finishes on separate layers.",
+      "proc.o4": "Print-ready PDF",
       "faq.kicker": "Questions",
       "faq.title": "Frequently asked <em>questions</em>",
       "faq.q1": "How much does a logo or website cost?",
@@ -225,29 +226,28 @@
       "x.title": "Від логотипа до <em>стіни</em>",
       "x.text": "Ми також розписуємо стіни — готовий знак і кольори бренду можуть зʼявитися на стіні офісу, кавʼярні чи магазину.",
       "x.cta": "Переглянути розпис і картини",
-      "proc.sub": "Кожен етап закінчується чимось конкретним — ви знаєте, що отримаєте і коли.",
-      "box.art": "Дизайн упаковки",
-      "box.fold": "Склади коробку",
-      "box.turn": "Потягни макет, щоб покрутити",
+      "proc.sub": "Так ми готуємо упаковку до друку. Пересуньте повзунок, і плаский аркуш складеться в коробку.",
+      "box.fold": "Складіть коробку",
+      "box.turn": "Потягніть коробку, щоб обернути",
       "cre.kicker": "Рекламні креативи",
       "cre.title": "Реклама, <em>яка зупиняє</em>",
       "cre.sub": "Набір для CATTIX — інструмента Google Ads на AI. Гортайте вбік.",
       "cre.play": "Увімкнути ролик CATTIX",
-      "proc.kicker": "Як працюємо",
-      "proc.title": "Чотири кроки від <em>розмови</em> до файлів",
+      "proc.kicker": "Друк і упаковка",
+      "proc.title": "Від розгортки <em>до коробки</em>",
       "proc.res": "Результат",
-      "proc.t1": "Розмова і бриф",
-      "proc.p1": "Говоримо про компанію, клієнтів і конкурентів. Узгоджуємо обсяг, терміни й ціну — письмово, ще до початку роботи.",
-      "proc.o1": "Кошторис і терміни",
-      "proc.t2": "Напрями",
-      "proc.p2": "Показуємо кілька різних напрямів одразу в дії — на вивісці, візитівці й екрані телефона.",
-      "proc.o2": "Напрями на вибір",
-      "proc.t3": "Доопрацювання",
-      "proc.p3": "Обраний напрям доопрацьовуємо разом: форму, кольори й типографіку — поки все не стане на місце.",
-      "proc.o3": "Затверджений дизайн",
-      "proc.t4": "Файли й запуск",
-      "proc.p4": "Ви отримуєте повний комплект файлів і коротку інструкцію. Сайт публікуємо й підключаємо до вашого домену.",
-      "proc.o4": "Файли й сайт онлайн",
+      "proc.t1": "Розгортка",
+      "proc.p1": "Починаємо з розмірів продукту. Креслимо розгортку: лінії різу, згини, клапани й місце під клей.",
+      "proc.o1": "Розгортка в масштабі 1:1",
+      "proc.t2": "Графіка й оздоблення",
+      "proc.p2": "Малюємо одразу на розгортці, щоб рисунок не потрапив на згин чи під клей. Фольга й тиснення йдуть окремими шарами.",
+      "proc.o2": "Дизайн на розгортці",
+      "proc.t3": "Складання",
+      "proc.p3": "Складаємо макет і перевіряємо, чи все сходиться: рисунок на ребрах, дрібний текст, клапани.",
+      "proc.o3": "Перевірений макет",
+      "proc.t4": "Файли до друку",
+      "proc.p4": "Готуємо PDF: CMYK і Pantone, вильоти, розгортка й оздоблення окремими шарами.",
+      "proc.o4": "PDF, готовий для друкарні",
       "faq.kicker": "Питання",
       "faq.title": "Часті <em>питання</em>",
       "faq.q1": "Скільки коштує логотип або сайт?",
@@ -462,7 +462,7 @@
   const CASES = {
     ironsail: { name: "Ironsail Pharma", dir: "img/case/ironsail", s: ["1400x1084", "1400x1300", "1400x1096", "1400x947", "1400x1477", "1400x1427", "1400x947", "1400x727", "1400x854", "1400x947", "1400x879", "1400x1514", "1400x802", "1400x805", "1400x977", "1400x540"] },
     uberdoc: { name: "UberDoc", dir: "img/case/uberdoc", s: ["1400x933", "1400x452", "1400x781", "1400x788", "1400x788", "1400x933", "1400x2036", "1400x949", "1400x1890", "1400x839", "1400x1901", "1400x1199", "1400x1364", "1400x933", "1400x2212", "1400x933", "1400x809", "1400x1050", "1400x933"] },
-    vitabella: { name: "Vita Bella Health", dir: "img/case/vitabella", s: ["1400x1050", "1400x867", "1400x1423", "1400x859", "1400x1910", "1400x1050", "1400x1237", "1400x1050", "1400x1021", "1400x1017", "1400x1199", "1400x1050", "1400x936", "1400x1050", "1400x969", "1400x1061", "1400x933", "1400x730"] }
+    vitabella: { name: "Vita Bella Health", dir: "img/case/vitabella", s: ["1400x1050", "1400x867", "1400x1423", "1400x859", "1400x1910", "1400x1050", "1400x1237", "1400x1050", "1400x1021", "1400x1017", "1400x1199", "1400x1050", "1400x936", "1400x1050", "1400x969", "1400x1061", "1400x933", "1400x591"] }
   };
   const cs = $("#case-view");
   if (cs) {
@@ -546,68 +546,84 @@
   }
 
 
-  /* ===== Упаковка: повзунок складає коробку, перетяг її обертає ===== */
-  const bx = document.querySelector(".bx");
-  if (bx) {
-    const stage = bx.querySelector(".bx-stage"),
-          range = bx.querySelector(".bx-r"),
-          setF  = v => bx.style.setProperty("--f", (v / 100).toFixed(3));
+  /* ===== Упаковка: повзунок складає коробку, перетяг її обертає, кроки ведуть до свого етапу ===== */
+  (function () {
+    const fig = $(".bx"); if (!fig) return;
+    const cv = $(".bx-cv", fig), range = $(".bx-r", fig),
+          steps = $$(".steps-bx li"), nums = $$(".steps-bx .st-n");
+    // на самій коробці текст завжди англійський і без імені
+    const TEXT = { title: "Box no. 1", sub: "56 × 40 × 100 mm", ring: "Box no. 1  ·  Folding carton  ·  Box no. 1  ·  Folding carton  ·  ", back: [
+      ["Contents", "300 gsm board, full-colour print and one Pantone, silver and holographic foil, raised emboss, matt varnish."],
+      ["How to use", "Move the slider to fold the box. Drag it to turn it around."],
+      ["Warning", "Do not scale the die-line. Keep text at least 3 mm away from the creases."],
+      ["Size", "56 × 40 × 100 mm"]] };
+    let B = null, cur = -1, touched = false;
 
-    setF(+range.value);
-    range.addEventListener("input", () => setF(+range.value));
-
-    /* сама збирається, коли доходиш до блока — один раз */
-    let played = false, touched = false;
-    const grab = () => { touched = true; };
-    range.addEventListener("pointerdown", grab);
-    range.addEventListener("keydown", grab);
-
-    const done = () => { range.value = 100; setF(100); };
-    const play = () => {
-      if (played) return;
-      played = true;
-      if (RM) return done();
-      const t0 = performance.now(), dur = 1100;
-      const step = now => {
-        if (touched) return;
-        const k = Math.min(1, (now - t0) / dur),
-              e = 1 - Math.pow(1 - k, 3);          // плавне гальмування
-        range.value = Math.round(e * 100);
-        setF(e * 100);
-        if (k < 1) requestAnimationFrame(step);
-      };
-      range.value = 0; setF(0);
-      requestAnimationFrame(step);
-      /* якщо кадри стали (вкладка у фоні) — коробка все одно складеться */
-      setTimeout(() => { if (!touched && +range.value < 100) done(); }, dur + 500);
+    // повзунок і активний крок завжди показують те саме, що й сцена
+    const sync = f => {
+      range.style.setProperty("--fill", (f * 100).toFixed(2) + "%");
+      const i = f < .24 ? 0 : f < .505 ? 1 : f < .755 ? 2 : 3;
+      if (i === cur) return; cur = i;
+      steps.forEach((li, k) => li.classList.toggle("on", k === i));
+      nums.forEach((b, k) => k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
     };
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((ents, ob) => {
-        ents.forEach(en => { if (en.isIntersecting) { play(); ob.disconnect(); } });
-      }, { threshold: .4 }).observe(bx);
-    } else play();
+    sync(1);
 
-    /* обертання: перетяг мишею, пальцем і стрілками з клавіатури */
-    let ty = -32, tx = -13, drag = null;
-    const apply = () => {
-      bx.style.setProperty("--ty", ty.toFixed(1) + "deg");
-      bx.style.setProperty("--tx", tx.toFixed(1) + "deg");
+    const boot = async () => {
+      try {
+        await new Promise((ok, no) => {
+          const s = document.createElement("script");
+          s.src = "box3d.js" + VER; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+        });
+        const logo = new Image(); logo.src = "img/logo-mark-xl.webp"; await logo.decode();
+        const faces = ["400 20px Newsreader", "500 20px Figtree", "600 20px Figtree", "700 20px Figtree"];
+        await Promise.race([
+          Promise.all(faces.map(f => document.fonts.load(f, "Aąłż Яїє"))),
+          new Promise(r => setTimeout(r, 2500))
+        ]).catch(() => {});
+        const mark = document.createElement("canvas");
+        mark.height = 1400; mark.width = Math.round(1400 * logo.naturalWidth / logo.naturalHeight);
+        mark.getContext("2d").drawImage(logo, 0, 0, mark.width, mark.height);
+        const wide = innerWidth > 760;
+        B = window.Box3D.mount(cv, {
+          mark, text: TEXT, pad: wide ? [.86, .8] : [.9, .74], lift: wide ? .09 : .17,
+          onframe(f) { if (document.activeElement !== range || B && B.busy) range.value = Math.round(f * 1000); sync(f); },
+          ontouch() { touched = true; hint(); },
+          onlost() { fig.hidden = true; }
+        });
+      } catch (e) { B = null; }
+      if (!B) { fig.hidden = true; return; }
+      fig.classList.add("ready");
+      if (RM) return;
+      // один раз показуємо весь шлях: креслення → друк → складання
+      B.jump(0);
+      const io = new IntersectionObserver(es => {
+        if (!es[es.length - 1].isIntersecting) return;
+        io.disconnect(); if (!touched) B.go(1, 7000, true, null, true, true);
+      }, { threshold: .45 });
+      io.observe(cv);
     };
-    stage.addEventListener("pointerdown", e => {
-      drag = { x: e.clientX, y: e.clientY, ty, tx };
-      stage.setPointerCapture(e.pointerId);
+    const hint = () => fig.classList.add("used");
+
+    range.addEventListener("input", () => {
+      touched = true; if (!B) return;
+      B.stop(); B.set(+range.value / 1000);
+      range.style.setProperty("--fill", range.value / 10 + "%");
     });
-    stage.addEventListener("pointermove", e => {
-      if (!drag) return;
-      e.preventDefault();
-      ty = drag.ty + (e.clientX - drag.x) * .55;
-      tx = Math.max(-54, Math.min(16, drag.tx - (e.clientY - drag.y) * .4));
-      apply();
-    });
-    const drop = e => { if (drag) { drag = null; stage.releasePointerCapture(e.pointerId); } };
-    stage.addEventListener("pointerup", drop);
-    stage.addEventListener("pointercancel", drop);
-  }
+    nums.forEach(b => b.addEventListener("click", () => {
+      touched = true; if (!B) return;
+      const v = +b.dataset.v;
+      if (RM) B.jump(v); else B.go(v, 700 + Math.abs(v - B.f) * 2600, true);
+      const r = cv.getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .5) fig.scrollIntoView({ block: "start", behavior: RM ? "auto" : "smooth" });
+    }));
+
+    const near = new IntersectionObserver(es => {
+      if (!es[es.length - 1].isIntersecting) return;
+      near.disconnect(); boot();
+    }, { rootMargin: "600px" });
+    near.observe(fig);
+  })();
 
   setLang(initialLang(), false);
 })();

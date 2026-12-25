@@ -13,7 +13,7 @@ window.T_EXTRA = {
     "u.hero.k": "Services",
     "u.hero.t": "Everything your business shows the world — <em>in one style</em>",
     "u.hero.s": "Your mark, website, business card, menu, banner and window sticker all follow one set of rules. Nothing drifts apart, and you never start from scratch again.",
-    "u.hero.b2": "Back to the studio",
+    "u.hero.b2": "Back to the home page",
 
     "u.nav.label": "Service areas",
     "u.nav1": "Brand",
@@ -126,7 +126,7 @@ window.T_EXTRA = {
     "u.hero.k": "Послуги",
     "u.hero.t": "Усе, що компанія показує назовні — <em>в одному стилі</em>",
     "u.hero.s": "Знак, сайт, візитівка, меню, банер і наліпка на вітрину роблять за одним набором правил. Нічого не розʼїжджається, і не треба щоразу починати спочатку.",
-    "u.hero.b2": "Повернутися до студії",
+    "u.hero.b2": "Повернутися на головну",
 
     "u.nav.label": "Розділи послуг",
     "u.nav1": "Бренд",
