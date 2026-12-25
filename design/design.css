@@ -353,8 +353,8 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .ft-ct li[hidden]{display:none}
 .ft-ct span{display:block;margin-bottom:3px;font-size:13px;color:var(--on-dark-2)}
 .ft-ct a{font-size:16px;line-height:1.3}
-.ft-name{margin:clamp(40px,6vw,76px) 0 0;padding-bottom:.1em;font:300 13cqw/1 var(--f-display);
-  letter-spacing:-.035em;color:var(--paper);white-space:nowrap}
+.ft-name{margin:clamp(40px,6vw,76px) 0 0;padding-bottom:.1em;font:400 12.35cqw/1 "Marcellus",var(--f-display);
+  letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
 .ft-bot{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;
   margin-top:clamp(20px,2.4vw,32px);padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
 .ft-legal{margin:0;font-size:14px;color:var(--on-dark-2)}
@@ -367,7 +367,7 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 }
 @media (max-width:480px){
   .ft-logo img{height:60px}
-  .ft-name{font-size:25cqw;line-height:.94;white-space:normal}
+  .ft-name{font-size:24.2cqw;line-height:.98;white-space:normal}
 }
 
 
