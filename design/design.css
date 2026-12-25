@@ -252,7 +252,7 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .wc:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* коса лінія по border-box, як у решті карток */
-.wc::after{content:"";position:absolute;inset:calc(-1 * var(--cut-bw,0px));
+.wc::after,.svc-banner::after{content:"";position:absolute;inset:calc(-1 * var(--cut-bw,0px));
   pointer-events:none;z-index:2;background:var(--cut-stroke);
   -webkit-mask:linear-gradient(to bottom right,
     transparent calc(50% - var(--cw,1px)),#000 calc(50% - var(--cw,1px)),
@@ -305,7 +305,8 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 }
 
 /* ───────── Банер послуг: два ролики + усі напрями ───────── */
-.svc-banner{overflow:hidden;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+.svc-banner{--c:var(--cut);--cut-bw:1px;--cut-stroke:var(--line);position:relative;border-radius:0;background:var(--soft);border:1px solid var(--line);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
 .sb-media{display:block}
 .sb-v{position:relative;aspect-ratio:16/9;cursor:pointer;
   background:linear-gradient(150deg,#E4EBFF 0%,#EEE8FF 100%)}
