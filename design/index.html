@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Quicksand:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../img/hero-studio.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="../styles.css?v=20261226">
-  <link rel="stylesheet" href="design.css?v=20261226">
+  <link rel="stylesheet" href="../styles.css?v=20261227">
+  <link rel="stylesheet" href="design.css?v=20261227">
   <script>
     document.documentElement.classList.add("js");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("rm");
@@ -32,7 +32,7 @@
 
   <header class="hdr" id="hdr">
     <div class="hdr-in">
-      <a class="logo" href="#top"><img class="logo-m" src="img/logo-mark.png" width="38" height="56" alt=""><span class="logo-name" data-brand>Mykhailo Ryndzak</span></a>
+      <a class="logo" href="#top"><img class="logo-l" src="../img/logo-rozmai.png" width="133" height="56" alt="Rozmai"><i class="logo-dot" aria-hidden="true"></i><span class="logo-name" data-brand>Mykhailo Ryndzak</span></a>
       <nav class="nav" aria-label="Menu">
         <a href="#uslugi" data-i18n="nav.services">Usługi</a>
         <a href="#roboty" data-i18n="nav.work">Realizacje</a>
@@ -314,17 +314,30 @@
     </section>
   </main>
 
-  <footer class="ftr">
-    <div class="wrap ftr-in">
-      <p class="ftr-big"><span class="ftr-name" data-brand>Mykhailo Ryndzak</span></p>
-      <div class="seg seg-dark" role="group" data-i18n-aria="lang.label" aria-label="Język strony">
-        <button type="button" data-lang="pl" aria-pressed="true">PL</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+  <footer class="ftr ft">
+    <div class="wrap">
+      <div class="ft-top">
+        <a class="ft-logo" href="#top"><img src="../img/logo-rozmai-light.png" width="171" height="72" alt="Rozmai" loading="lazy"></a>
+        <nav class="ft-nav" aria-label="Menu">
+          <a href="uslugi.html" data-i18n="nav.services">Usługi</a>
+          <a href="#roboty" data-i18n="nav.work">Realizacje</a>
+          <a href="#proces" data-i18n="nav.process">Jak pracujemy</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <ul class="ft-ct">
+          <li><span data-i18n="contact.email">E-mail</span><a data-cfg="email" href="#"></a></li>
+          <li data-wa><span>WhatsApp</span><a data-cfg="whatsapp" href="#" target="_blank" rel="noopener"></a></li>
+        </ul>
       </div>
-      <p class="ftr-soc" id="ftr-soc" hidden><a class="soc" data-soc="telegram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l6.8 2.4 2.4 6.8z"/><path d="M9.3 13.2L21.5 3.5"/></svg>Telegram</a><a class="soc" data-soc="whatsapp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 3 2.9 5.8 6.2 6.2l.9-1.6-1.9-1-.9.8a4.6 4.6 0 0 1-2.4-2.4l.8-.9-1-1.9z"/></svg>WhatsApp</a></p>
-      <p class="ftr-legal"><span data-i18n="footer.legal">Każdy projekt wyceniamy indywidualnie po rozmowie. Zdjęcia na stronie to wizualizacje poglądowe.</span> <a class="ftr-link" href="uslugi.html" data-i18n="svc.moreShort">Pełna lista usług</a></p>
-      <p class="ftr-copy">© <span id="yr"></span> <span data-brand>Mykhailo Ryndzak</span></p>
+      <p class="ft-name" data-brand>Mykhailo Ryndzak</p>
+      <div class="ft-bot">
+        <p class="ft-legal">© <span id="yr"></span> · <span data-i18n="footer.legal">Każdy projekt wyceniamy indywidualnie po rozmowie. Zdjęcia na stronie to wizualizacje poglądowe.</span></p>
+        <div class="seg seg-dark" role="group" data-i18n-aria="lang.label" aria-label="Język strony">
+          <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -345,6 +358,6 @@
     </div>
   </div>
 
-  <script src="design.js?v=20261226"></script>
+  <script src="design.js?v=20261227"></script>
 </body>
 </html>

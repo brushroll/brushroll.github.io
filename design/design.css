@@ -128,8 +128,6 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .st-out b{font-size:15px;font-weight:600;color:var(--ink)}
 
 /* Футер */
-.ftr-link{color:var(--on-dark);text-underline-offset:3px}
-.ftr-link:hover{color:#fff}
 
 @media (max-width:1000px){
   .svc-grid{grid-template-columns:1fr}
@@ -327,17 +325,48 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
   .sb-cols{grid-template-columns:1fr;gap:24px}
 }
 
-/* Імʼя замість логотипа */
-.logo-name{text-transform:none;letter-spacing:-.018em;font-size:22px;
+/* Шапка: локап Rozmai · імʼя. Усе в em від .logo, тож масштабується разом.
+   Літери Rozmai в локапі стоять на 4% нижче центру картинки — звідси зсув. */
+.hdr .logo{font-size:22px;font-weight:500;gap:.52em}
+.logo-l{display:block;height:2.4em;width:auto;flex:none}
+.logo-dot{flex:none;width:.24em;height:.24em;border-radius:50%;background:var(--accent);transform:translateY(.1em)}
+.logo-name{text-transform:none;letter-spacing:-.018em;transform:translateY(.1em);
   transition:opacity .4s var(--ease)}
 .logo:hover .logo-name{opacity:.62}
-.logo-m{display:block;height:56px;width:auto;flex:none}
-@media (max-width:860px){ .logo-name{font-size:19px} .logo-m{height:46px} }
-@media (max-width:359px){ .hdr-in{gap:10px} .hdr .logo{gap:7px} .logo-name{font-size:15.5px} .logo-m{height:40px} .hdr .lang-btn{padding:0 8px} }
+@media (max-width:1240px){ .hdr .logo{font-size:18px} }
+@media (max-width:1000px){ .hdr .logo{font-size:clamp(11.5px,3.8vw,21px)} }
+@media (max-width:359px){ .ft-top{gap:32px 16px} .ft-nav a,.ft-ct a{font-size:15px} .hdr-in{gap:10px} .hdr .logo{font-size:11.5px;gap:.4em} .hdr .lang-btn{padding:0 8px} }
 
-/* Футер: імʼя великим накресленням */
-.ftr-name{display:block;text-transform:none;font:300 clamp(40px,8vw,104px)/1 var(--f-display);
-  letter-spacing:-.03em;color:var(--paper)}
+/* Футер: лого, меню й контакти рядком, під ними імʼя на всю ширину */
+.ft{padding:clamp(48px,6vw,80px) 0 28px}
+.ft .wrap{container-type:inline-size}
+.ft-top{display:grid;grid-template-columns:1fr auto auto;gap:32px clamp(48px,8vw,120px);align-items:start}
+.ft-logo{display:block;justify-self:start}
+.ft-logo img{display:block;height:72px;width:auto;filter:brightness(0) invert(1)}
+.ft-nav{display:grid;grid-template-columns:auto auto;gap:14px 40px;padding-top:6px}
+.ft a{color:var(--on-dark);text-decoration:none;transition:opacity .3s var(--ease)}
+.ft-nav a{font-size:16px;line-height:1.3}
+.ft a:hover{opacity:.62}
+.ft-ct{list-style:none;margin:0;padding:6px 0 0;display:grid;gap:16px}
+.ft-ct li[hidden]{display:none}
+.ft-ct span{display:block;margin-bottom:3px;font-size:13px;color:var(--on-dark-2)}
+.ft-ct a{font-size:16px;line-height:1.3}
+.ft-name{margin:clamp(40px,6vw,76px) 0 0;padding-bottom:.1em;font:300 13cqw/1 var(--f-display);
+  letter-spacing:-.035em;color:var(--paper);white-space:nowrap}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;
+  margin-top:clamp(20px,2.4vw,32px);padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
+.ft-legal{margin:0;font-size:14px;color:var(--on-dark-2)}
+.ft-bot .seg{flex:none}
+@media (max-width:860px){
+  .ft-top{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .ft-logo{grid-column:1/-1}
+  .ft-nav{grid-template-columns:auto;justify-content:start}
+  .ft-bot{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .ft-logo img{height:60px}
+  .ft-name{font-size:25cqw;line-height:.94;white-space:normal}
+}
 
 
 /* ===== Перегляд кейсу: поп-ап із прокруткою ===== */

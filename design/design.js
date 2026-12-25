@@ -430,9 +430,7 @@
   $("#c-wa").hidden = !wa;
   $$('[data-cfg="telegram"]').forEach(a => { a.href = tgUrl; a.textContent = "@" + tg; });
   $$('[data-cfg="whatsapp"]').forEach(a => { a.href = waUrl; a.textContent = CONFIG.whatsapp; });
-  $$('[data-soc="telegram"]').forEach(a => { a.href = tgUrl; a.hidden = !tg; });
-  $$('[data-soc="whatsapp"]').forEach(a => { a.href = waUrl; a.hidden = !wa; });
-  $("#ftr-soc").hidden = !tg && !wa;
+  $$("[data-wa]").forEach(e => { e.hidden = !wa; });
 
   /* ===== Поява блоків і рік ===== */
   const reveals = $$("[data-reveal]");
