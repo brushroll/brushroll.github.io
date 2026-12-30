@@ -55,7 +55,6 @@
       "svc.kicker": "Services",
       "svc.title": "What we do",
       "svc.sub": "Order each service on its own or all together. We start with a conversation about your business and your customers.",
-      "svc.moreShort": "Full list of services",
       "nav.work": "Work",
       "work.kicker": "Websites",
       "work.title": "Our projects",
@@ -77,7 +76,6 @@
       "svc.l4d": "Social media templates",
       "svc.cap1": "Alchemist Peptides — brand identity",
       "svc.cap2": "Atlas Longevity Center — brand book",
-      "svc.more": "Full list of services — print, graphics, signage",
       "svc.t1": "Logo",
       "svc.p1": "A mark and name that are easy to remember and work at any size — from a phone icon to a shop sign.",
       "svc.l1a": "Several directions to choose from",
@@ -181,7 +179,6 @@
       "svc.kicker": "Послуги",
       "svc.title": "Що ми робимо",
       "svc.sub": "Кожну послугу можна замовити окремо або разом. Починаємо з розмови про вашу компанію та клієнтів.",
-      "svc.moreShort": "Повний перелік послуг",
       "nav.work": "Роботи",
       "work.kicker": "Сайти",
       "work.title": "Наші проєкти",
@@ -203,7 +200,6 @@
       "svc.l4d": "Шаблони для соцмереж",
       "svc.cap1": "Alchemist Peptides — айдентика",
       "svc.cap2": "Atlas Longevity Center — книга знака",
-      "svc.more": "Повний перелік послуг — друк, графіка, вивіски",
       "svc.t1": "Логотип",
       "svc.p1": "Знак і назва у формі, яку легко запамʼятати і яка працює в будь-якому розмірі — від іконки в телефоні до вивіски.",
       "svc.l1a": "Кілька напрямів на вибір",
@@ -291,8 +287,6 @@
   $$("[data-i18n-aria]").forEach(el => { pl[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
   $$("[data-i18n-ph]").forEach(el => { pl[el.dataset.i18nPh] = el.getAttribute("placeholder"); });
   T.pl = Object.assign(pl, T.pl);
-  /* Словник окремої сторінки (напр. uslugi-i18n.js) — перекриває спільні ключі */
-  if (window.T_EXTRA) Object.keys(window.T_EXTRA).forEach(l => { T[l] = Object.assign(T[l] || {}, window.T_EXTRA[l]); });
 
   let lang = "pl";
   function t(key, vars) {
@@ -331,11 +325,6 @@
     $$(".seg [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     // посилання на сайт розпису веде тією самою мовою
     $$('a[href^="../"]').forEach(a => { a.href = "../?lang=" + lang; });
-    // переходи між головною й «Послугами» теж зберігають мову
-    $$('a[href^="uslugi.html"], a[href^="index.html"]').forEach(a => {
-      const [page, hash] = a.getAttribute("href").split("#");
-      a.setAttribute("href", page.split("?")[0] + "?lang=" + lang + (hash ? "#" + hash : ""));
-    });
     syncBurgerLabel();
     formStatus("");
     if (fromUser) {
