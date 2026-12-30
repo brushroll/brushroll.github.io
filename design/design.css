@@ -333,7 +333,13 @@ html.js:not(.rm) .steps4:not(.in)::after{transform:scaleX(0)}
 .logo-name{font:400 1.08em/1 "Marcellus",var(--f-display);text-transform:none;letter-spacing:-.005em;transform:translateY(.145em);
   transition:opacity .4s var(--ease)}
 .logo:hover .logo-name{opacity:.62}
-@media (max-width:1240px){ .hdr .logo{font-size:18px} }
+@media (max-width:1300px){ .hdr .logo{font-size:18px} }
+/* Шість пунктів і довге лого не вміщаються до 1200 px: меню йде в бургер */
+@media (max-width:1200px){
+  .hdr .nav{display:none}
+  .hdr .nav + .hdr-end{margin-left:auto}
+  .hdr .burger{display:block}
+}
 @media (max-width:1000px){ .hdr .logo{font-size:clamp(11.5px,3.8vw,21px)} }
 @media (max-width:480px){ .logo-l{height:2.4em} .logo-name{font-size:1em;transform:translateY(.085em)} }
 @media (max-width:359px){ .ft-top{gap:32px 16px} .ft-nav a,.ft-ct a{font-size:15px} .hdr-in{gap:10px} .hdr .logo{font-size:11.5px;gap:.4em} .hdr .lang-btn{padding:0 8px} }
@@ -487,4 +493,25 @@ html:not(.js) .bx{display:none}
   .bx{--c:var(--cut-m)}
   .bx-cv{height:min(132vw,540px)}
   .bx-cap{font-size:14px;flex-wrap:wrap;gap:2px 16px}
+}
+
+/* ===== Брендинг: великий аркуш і пʼять менших, клік відкриває брендбук ===== */
+.brd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.3vw,18px);
+  margin-top:clamp(26px,3vw,42px)}
+.brt{--c:var(--cut-m);position:relative;display:block;padding:0;border:0;overflow:hidden;cursor:pointer;
+  background:var(--soft);-webkit-appearance:none;appearance:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.brt:first-child{--c:var(--cut);grid-column:span 2;grid-row:span 2}
+.brt img{display:block;width:100%;height:auto;transition:transform .7s var(--ease)}
+.brt:first-child img{height:100%;object-fit:cover;object-position:left center}
+.brt:hover img{transform:scale(1.025)}
+.brt:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.brd-go{margin-top:clamp(20px,2.2vw,30px)}
+@media (max-width:640px){
+  .brd{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brt{--c:var(--cut-s)}
+  .brt:first-child,.brt:last-child{grid-column:1/-1;grid-row:auto;--c:var(--cut-m)}
+}
+@media (prefers-reduced-motion:reduce){
+  .brt img,.brt:hover img{transform:none;transition:none}
 }

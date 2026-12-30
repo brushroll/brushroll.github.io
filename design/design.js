@@ -56,6 +56,7 @@
       "svc.title": "What we do",
       "svc.sub": "Order each service on its own or all together. We start with a conversation about your business and your customers.",
       "nav.work": "Work",
+      "nav.brand": "Branding",
       "work.kicker": "Websites",
       "work.title": "Our projects",
       "work.sub": "Three sites for clients in the US: a pharmacy network, specialist booking and telehealth.",
@@ -101,6 +102,16 @@
       "proc.sub": "Move the slider and the flat sheet folds into a box.",
       "box.fold": "Fold the box",
       "box.turn": "Drag the box to turn it",
+      "brd.kicker": "Branding",
+      "brd.title": "Brand book for Atlas Men’s Health",
+      "brd.sub": "A men’s health clinic in the US. Logo, colour, type, components and photography in one system.",
+      "brd.open": "View the brand book",
+      "brd.a1": "Open the brand book: cover",
+      "brd.a2": "Open the brand book: typefaces",
+      "brd.a3": "Open the brand book: colour palette",
+      "brd.a4": "Open the brand book: the whole system on one page",
+      "brd.a5": "Open the brand book: Typography chapter",
+      "brd.a6": "Open the brand book: photography",
       "cre.kicker": "Ad creatives",
       "cre.title": "Ads for CATTIX",
       "cre.sub": "CATTIX is an AI-driven Google Ads tool. Drag sideways.",
@@ -180,6 +191,7 @@
       "svc.title": "Що ми робимо",
       "svc.sub": "Кожну послугу можна замовити окремо або разом. Починаємо з розмови про вашу компанію та клієнтів.",
       "nav.work": "Роботи",
+      "nav.brand": "Брендинг",
       "work.kicker": "Сайти",
       "work.title": "Наші проєкти",
       "work.sub": "Три сайти для клієнтів зі США: мережа аптек, запис до лікаря й телемедицина.",
@@ -225,6 +237,16 @@
       "proc.sub": "Пересуньте повзунок, і плаский аркуш складеться в коробку.",
       "box.fold": "Складіть коробку",
       "box.turn": "Потягніть коробку, щоб обернути",
+      "brd.kicker": "Брендинг",
+      "brd.title": "Брендбук для Atlas Men’s Health",
+      "brd.sub": "Клініка чоловічого здоровʼя зі США. Логотип, кольори, шрифти, компоненти й фото в одній системі.",
+      "brd.open": "Переглянути брендбук",
+      "brd.a1": "Відкрити брендбук: обкладинка",
+      "brd.a2": "Відкрити брендбук: шрифти",
+      "brd.a3": "Відкрити брендбук: палітра кольорів",
+      "brd.a4": "Відкрити брендбук: уся система на одній сторінці",
+      "brd.a5": "Відкрити брендбук: розділ «Типографіка»",
+      "brd.a6": "Відкрити брендбук: фотографія",
       "cre.kicker": "Рекламні креативи",
       "cre.title": "Реклама для CATTIX",
       "cre.sub": "CATTIX — інструмент Google Ads на AI. Гортайте вбік.",
@@ -377,7 +399,7 @@
   }
   burger.addEventListener("click", () => setMenu(menu.hidden));
   menu.addEventListener("click", e => { if (e.target.closest("[data-close]")) setMenu(false); });
-  matchMedia("(min-width: 1001px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+  matchMedia("(min-width: 1201px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     if (!langMenu.hidden) { openLang(false); langBtn.focus(); }
@@ -452,7 +474,8 @@
   const CASES = {
     ironsail: { name: "Ironsail Pharma", dir: "img/case/ironsail", s: ["1400x1084", "1400x1300", "1400x1096", "1400x947", "1400x1477", "1400x1427", "1400x947", "1400x727", "1400x854", "1400x947", "1400x879", "1400x1514", "1400x802", "1400x805", "1400x977", "1400x540"] },
     uberdoc: { name: "UberDoc", dir: "img/case/uberdoc", s: ["1400x933", "1400x452", "1400x781", "1400x788", "1400x788", "1400x933", "1400x2036", "1400x949", "1400x1890", "1400x839", "1400x1901", "1400x1199", "1400x1364", "1400x933", "1400x2212", "1400x933", "1400x809", "1400x1050", "1400x933"] },
-    vitabella: { name: "Vita Bella Health", dir: "img/case/vitabella", s: ["1400x1050", "1400x867", "1400x1423", "1400x859", "1400x1910", "1400x1050", "1400x1237", "1400x1050", "1400x1021", "1400x1017", "1400x1199", "1400x1050", "1400x936", "1400x1050", "1400x969", "1400x1061", "1400x933", "1400x591"] }
+    vitabella: { name: "Vita Bella Health", dir: "img/case/vitabella", s: ["1400x1050", "1400x867", "1400x1423", "1400x859", "1400x1910", "1400x1050", "1400x1237", "1400x1050", "1400x1021", "1400x1017", "1400x1199", "1400x1050", "1400x936", "1400x1050", "1400x969", "1400x1061", "1400x933", "1400x591"] },
+    atlas: { name: "Atlas Men’s Health", dir: "img/case/atlas", s: Array(21).fill("1684x1191") }
   };
   const cs = $("#case-view");
   if (cs) {
@@ -463,7 +486,7 @@
     const prog   = cs.querySelector(".cs-prog i");
     const scroll = cs.querySelector(".cs-scroll");
     const xBtn   = cs.querySelector(".cs-x");
-    let back = null, total = 0;
+    let back = null, total = 0, tm = 0;
 
     const build = key => {
       const c = CASES[key];
@@ -497,18 +520,20 @@
     const close = () => {
       cs.classList.remove("on");
       const done = () => { cs.hidden = true; bag.textContent = ""; };
-      RM ? done() : setTimeout(done, 360);
+      if (RM) done(); else tm = setTimeout(done, 360);
       document.documentElement.classList.remove("cs-lock");
       if (back) back.focus();
     };
 
-    const open = key => {
+    const open = (key, at) => {
       if (!CASES[key]) return;
+      clearTimeout(tm);               // швидке повторне відкриття не має очистити слайди
       back = document.activeElement;
       build(key);
       cs.hidden = false;
-      scroll.scrollTop = 0;
-      prog.style.width = "0%";
+      const to = bag.children[(at || 1) - 1];      // з плитки відкриваємо одразу потрібний аркуш
+      scroll.scrollTop = to ? to.offsetTop - bag.children[0].offsetTop : 0;
+      onScroll();                     // лічильник і смужка одразу з потрібного аркуша
       document.documentElement.style.setProperty("--sbw",
         (window.innerWidth - document.documentElement.clientWidth) + "px");
       document.documentElement.classList.add("cs-lock");
@@ -517,7 +542,7 @@
       xBtn.focus();
     };
 
-    $$("[data-case]").forEach(b => b.addEventListener("click", () => open(b.dataset.case)));
+    $$("[data-case]").forEach(b => b.addEventListener("click", () => open(b.dataset.case, +b.dataset.at)));
     xBtn.addEventListener("click", close);
     cs.addEventListener("mousedown", e => { if (!sheet.contains(e.target)) close(); });
     scroll.addEventListener("scroll", onScroll, { passive: true });
