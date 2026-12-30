@@ -11,7 +11,7 @@ window.T_EXTRA = {
     "meta.desc": "Logo and visual identity, websites, print materials and digital graphics for small businesses. We work remotely. Quote after a short call.",
 
     "u.hero.k": "Services",
-    "u.hero.t": "Everything your business shows the world — <em>in one style</em>",
+    "u.hero.t": "What we design",
     "u.hero.s": "Your mark, website, business card, menu, banner and window sticker all follow one set of rules. Nothing drifts apart, and you never start from scratch again.",
     "u.hero.b2": "Back to the home page",
 
@@ -23,7 +23,7 @@ window.T_EXTRA = {
     "u.nav5": "What you get",
 
     "u.g1.k": "01 — Brand",
-    "u.g1.t": "A mark, colours and rules <em>that hold together</em>",
+    "u.g1.t": "Logo and identity",
     "u.g1.s": "From the first sketch of the mark to a document you hand to the printer and to anyone working for you.",
     "u.c11.t": "Logo and mark",
     "u.c11.d": "A few directions to start with, then we refine one. The mark has to work on a shopfront and as a phone icon alike.",
@@ -39,7 +39,7 @@ window.T_EXTRA = {
     "u.c14.l": "<li>A review of your current materials</li><li>One palette and one set of files</li><li>A cleaned-up mark that stays recognisable</li>",
 
     "u.g2.k": "02 — Websites",
-    "u.g2.t": "A site that <em>explains</em> what you do",
+    "u.g2.t": "Websites for business",
     "u.g2.s": "We arrange the content so it leads to contact, and make sure it all runs fast on a phone.",
     "u.c21.t": "One-page site",
     "u.c21.d": "A single page with your offer, your work and a form. A good first address online if you have nothing yet.",
@@ -55,7 +55,7 @@ window.T_EXTRA = {
     "u.c24.l": "<li>A new look on your existing content</li><li>Better speed and mobile version</li><li>Tidied-up text and photos</li>",
 
     "u.g3.k": "03 — Print materials",
-    "u.g3.t": "Print-ready files — <em>no last-minute fixes</em>",
+    "u.g3.t": "Business cards, catalogues, packaging",
     "u.g3.s": "Prepared the way a printer expects: bleed, CMYK, type converted to outlines.",
     "u.c31.t": "Business cards and stationery",
     "u.c31.d": "The first thing someone takes away from a meeting.",
@@ -77,7 +77,7 @@ window.T_EXTRA = {
     "u.c36.l": "<li>Signs, light boxes and boards</li><li>Window graphics and glass wrapping</li><li>Straight from the design onto the wall</li>",
 
     "u.g4.k": "04 — Digital graphics",
-    "u.g4.t": "The materials you <em>use every day</em>",
+    "u.g4.t": "Social media, ads, presentations",
     "u.g4.s": "A kit you can make a post or an offer with yourself — without calling a designer every time.",
     "u.c41.t": "Social media templates",
     "u.c41.d": "Ready-made layouts you drop a photo and a line of text into. Posts look like one series.",
@@ -93,7 +93,7 @@ window.T_EXTRA = {
     "u.c44.l": "<li>An icon set for the site and your materials</li><li>Illustrations and repeating patterns</li><li>Motifs that can later go on a wall</li>",
 
     "u.g5.k": "At the end",
-    "u.g5.t": "Files that <em>stay with you</em>",
+    "u.g5.t": "What you get",
     "u.g5.s": "When the project is done you get the full set, and you can take it to any printer or agency.",
     "u.d1.t": "Source files",
     "u.d1.d": "Projects in an editable format, not just finished images.",
@@ -109,7 +109,7 @@ window.T_EXTRA = {
     "u.d6.d": "We answer questions from printers and contractors when they come up.",
 
     "u.g6.k": "Start",
-    "u.g6.t": "We start with a <em>conversation</em>, not a price list",
+    "u.g6.t": "How to start",
     "u.g6.s": "Every project is quoted on its own. Scope, deadline and price are agreed once we understand what you need.",
     "u.s1.t": "Conversation",
     "u.s1.d": "Twenty minutes about your business, your customers and what you already have.",
@@ -124,7 +124,7 @@ window.T_EXTRA = {
     "meta.desc": "Логотип і візуальна айдентика, сайти, матеріали для друку та цифрова графіка для малого бізнесу. Працюємо віддалено. Оцінка після короткої розмови.",
 
     "u.hero.k": "Послуги",
-    "u.hero.t": "Усе, що компанія показує назовні — <em>в одному стилі</em>",
+    "u.hero.t": "Що ми проєктуємо",
     "u.hero.s": "Знак, сайт, візитівка, меню, банер і наліпка на вітрину роблять за одним набором правил. Нічого не розʼїжджається, і не треба щоразу починати спочатку.",
     "u.hero.b2": "Повернутися на головну",
 
@@ -136,7 +136,7 @@ window.T_EXTRA = {
     "u.nav5": "Що лишається",
 
     "u.g1.k": "01 — Бренд",
-    "u.g1.t": "Знак, кольори й правила, <em>які не розʼїжджаються</em>",
+    "u.g1.t": "Логотип та айдентика",
     "u.g1.s": "Від першого ескізу знака до документа, який покажете друкарні й будь-якому підряднику.",
     "u.c11.t": "Логотип і знак",
     "u.c11.d": "Кілька напрямів на старті, далі доопрацьовуємо один. Знак має працювати і на вивісці, і як іконка в телефоні.",
@@ -152,7 +152,7 @@ window.T_EXTRA = {
     "u.c14.l": "<li>Огляд наявних матеріалів</li><li>Одна палітра й один комплект файлів</li><li>Виправлений знак без втрати впізнаваності</li>",
 
     "u.g2.k": "02 — Сайти",
-    "u.g2.t": "Сайт, який <em>пояснює</em>, чим ви займаєтеся",
+    "u.g2.t": "Сайти для бізнесу",
     "u.g2.s": "Складаємо зміст так, щоб він вів до контакту, і стежимо, щоб усе швидко працювало на телефоні.",
     "u.c21.t": "Сайт-візитівка",
     "u.c21.d": "Одна сторінка з послугами, роботами й формою. Добра перша адреса в мережі, якщо поки немає нічого.",
@@ -168,7 +168,7 @@ window.T_EXTRA = {
     "u.c24.l": "<li>Новий вигляд на наявному змісті</li><li>Швидкість і мобільна версія</li><li>Упорядковані тексти й фото</li>",
 
     "u.g3.k": "03 — Матеріали для друку",
-    "u.g3.t": "Файли, готові до друку — <em>без правок в останню мить</em>",
+    "u.g3.t": "Візитівки, каталоги, упаковка",
     "u.g3.s": "Готуємо так, як просить друкарня: вильоти, CMYK, шрифти в кривих.",
     "u.c31.t": "Візитівки й фірмовий бланк",
     "u.c31.d": "Перше, що людина забирає із зустрічі.",
@@ -190,7 +190,7 @@ window.T_EXTRA = {
     "u.c36.l": "<li>Вивіски, лайтбокси й таблички</li><li>Графіка на вітрини й обклеювання скла</li><li>Перехід з макета просто на стіну</li>",
 
     "u.g4.k": "04 — Цифрова графіка",
-    "u.g4.t": "Матеріали, якими ви <em>користуєтеся щодня</em>",
+    "u.g4.t": "Соцмережі, реклама, презентації",
     "u.g4.s": "Набір, у якому самі зробите допис чи комерційну пропозицію — без дзвінка дизайнеру щоразу.",
     "u.c41.t": "Шаблони для соцмереж",
     "u.c41.d": "Готові макети, у які вставляєте фото й текст. Дописи виглядають як одна серія.",
@@ -206,7 +206,7 @@ window.T_EXTRA = {
     "u.c44.l": "<li>Набір іконок для сайту й матеріалів</li><li>Ілюстрації та повторювані візерунки</li><li>Мотиви, які потім можна намалювати на стіні</li>",
 
     "u.g5.k": "Наостанок",
-    "u.g5.t": "Файли, які <em>лишаються у вас</em>",
+    "u.g5.t": "Що ви отримаєте",
     "u.g5.s": "Після завершення проєкту отримуєте комплект, з яким підете в будь-яку друкарню чи агенцію.",
     "u.d1.t": "Вихідні файли",
     "u.d1.d": "Макети у форматі для подальшого редагування, а не лише готові картинки.",
@@ -222,7 +222,7 @@ window.T_EXTRA = {
     "u.d6.d": "Відповідаємо на питання друкарні й підрядників, коли доходить до справи.",
 
     "u.g6.k": "Старт",
-    "u.g6.t": "Починаємо з <em>розмови</em>, а не з прайсу",
+    "u.g6.t": "Як почати",
     "u.g6.s": "Кожен проєкт оцінюємо окремо. Обсяг, строк і ціну узгоджуємо вже тоді, коли розуміємо, що вам потрібно.",
     "u.s1.t": "Розмова",
     "u.s1.d": "Двадцять хвилин про компанію, клієнтів і про те, що вже є.",
