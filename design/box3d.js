@@ -313,7 +313,7 @@
 
     /* друк на переді */
     const word = (x, s, X, Y, f, col, al = "center") => { x.font = f; x.textAlign = al; x.textBaseline = "alphabetic"; x.fillStyle = col; x.fillText(s, X, Y); };
-    const nf = `400 6.2px ${fam.d}`, sf = `600 2.9px ${fam.b}`;
+    const nf = `600 5.4px ${fam.d}`, sf = `600 2.9px ${fam.b}`;
     word(c, str.title, 0, 42.4, nf, INK); word(m, str.title, 0, 42.4, nf, "#000"); word(h, str.title, 0, 42.4, nf, "#c8c8c8");
     word(c, str.sub, 0, 46.6, sf, INK); word(m, str.sub, 0, 46.6, sf, "#000");
 

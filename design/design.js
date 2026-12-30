@@ -566,7 +566,7 @@
           s.src = "box3d.js" + VER; s.onload = ok; s.onerror = no; document.head.appendChild(s);
         });
         const logo = new Image(); logo.src = "img/logo-mark-xl.webp"; await logo.decode();
-        const faces = ["400 20px Newsreader", "500 20px Figtree", "600 20px Figtree", "700 20px Figtree"];
+        const faces = ["600 20px Inter", "500 20px Figtree", "600 20px Figtree", "700 20px Figtree"];
         await Promise.race([
           Promise.all(faces.map(f => document.fonts.load(f, "Aąłż Яїє"))),
           new Promise(r => setTimeout(r, 2500))
