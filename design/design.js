@@ -4,7 +4,6 @@
 
   /* ===== Налаштування — ті самі контакти, що в ../app.js (міняй в обох місцях) ===== */
   const CONFIG = {
-    brand: "Mykhailo Ryndzak",   // імʼя у шапці й футері
     title: "ROZMAI",   // повна назва в заголовку вкладки
     email: "mryndzak38@gmail.com",    // куди приходять заявки
     whatsapp: "+380508768859"                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
@@ -26,39 +25,45 @@
   const T = {
     pl: {
       "meta.title": "{brand} · Logo, identyfikacja, strony www",
-      "meta.desc": "Projektujemy logo, identyfikację wizualną i strony internetowe dla małych firm. Pracujemy zdalnie. Wycena po krótkiej rozmowie.",
+      "meta.desc": "Projektuję logo, identyfikację wizualną i strony internetowe dla małych firm. Pracuję zdalnie. Wycena po krótkiej rozmowie.",
       "menu.close": "Zamknij menu",
+      "rail.map": "Przewijaj w bok",
+      "rail.prev": "Poprzednie",
+      "rail.next": "Następne",
       "form.need": "Potrzebuję",
       "form.subject": "Projekt graficzny — zapytanie od {name}",
-      "form.sent": "Otwieramy Twoją pocztę z gotową wiadomością. Jeśli nic się nie stało, napisz na {email}.",
-      "form.err": "Podaj imię i kontakt, żebyśmy mogli odpowiedzieć."
+      "form.sent": "Otwiera się Twoja poczta z gotową wiadomością. Jeśli nic się nie stało, napisz na {email}.",
+      "form.err": "Podaj imię i kontakt, żebym mógł odpowiedzieć."
     },
     en: {
       "meta.title": "{brand} · Logos, brand identity, websites",
-      "meta.desc": "We design logos, visual identities and websites for small businesses. We work remotely. Quote after a short call.",
+      "meta.desc": "I design logos, visual identities and websites for small businesses. I work remotely. Quote after a short call.",
       "menu.open": "Open menu",
+      "rail.map": "Scroll sideways",
+      "rail.prev": "Previous",
+      "rail.next": "Next",
       "menu.close": "Close menu",
       "lang.label": "Site language",
       "lang.title": "Language",
       "nav.skip": "Skip to the form",
       "nav.services": "Services",
-      "nav.process": "How we work",
+      "nav.process": "How I work",
       "nav.faq": "FAQ",
       "nav.contact": "Contact",
       "nav.murals": "Murals &amp; paintings",
       "cta.short": "Discuss a project",
       "hero.kicker": "Brand and web design",
       "hero.title": "Logos, brand identity and websites",
-      "hero.lead": "We design the mark, the colours and the website as one consistent system — so people recognise your business on a sign, a phone screen and a business card.",
+      "hero.lead": "I design the mark, the colours and the website as one consistent system — so people recognise your business on a sign, a phone screen and a business card.",
       "hero.cta2": "See services",
-      "hero.panel": "What we design",
+      "hero.panel": "What I design",
       "svc.kicker": "Services",
-      "svc.title": "What we do",
-      "svc.sub": "Order each service on its own or all together. We start with a conversation about your business and your customers.",
+      "svc.title": "What I do",
+      "svc.sub": "Order each service on its own or all together. I start with a conversation about your business and your customers.",
       "nav.work": "Work",
       "nav.brand": "Branding",
       "work.kicker": "Websites",
-      "work.title": "Our projects",
+      "work.title": "Projects",
       "work.sub": "Three sites for clients in the US: a pharmacy network, specialist booking and telehealth.",
       "work.open": "View the case",
       "case.close": "Close",
@@ -97,7 +102,7 @@
       "svc.l3d": "Publishing and domain setup",
       "x.kicker": "Murals with your identity",
       "x.title": "From logo to <em>wall</em>",
-      "x.text": "We also paint murals — your finished mark and brand colours can go on the wall of an office, café or shop.",
+      "x.text": "I also paint murals — your finished mark and brand colours can go on the wall of an office, café or shop.",
       "x.cta": "See murals and paintings",
       "proc.sub": "Move the slider and the flat sheet folds into a box.",
       "box.fold": "Fold the box",
@@ -114,49 +119,52 @@
       "brd.a6": "Open the brand book: photography",
       "cre.kicker": "Ad creatives",
       "cre.title": "Ads for CATTIX",
-      "cre.sub": "CATTIX is an AI-driven Google Ads tool. Drag sideways.",
+      "cre.sub": "CATTIX is an AI-driven Google Ads tool. One film and nine creatives.",
       "cre.play": "Play the CATTIX film",
       "proc.kicker": "Print and packaging",
-      "proc.title": "How we make packaging",
+      "proc.title": "How I make packaging",
       "proc.res": "Result",
       "proc.t1": "Die-line",
-      "proc.p1": "We start with the product's dimensions and draw the die-line: cuts, creases, flaps and the glue area.",
+      "proc.p1": "I start with the product's dimensions and draw the die-line: cuts, creases, flaps and the glue area.",
       "proc.o1": "Die-line at 1:1 scale",
       "proc.t2": "Artwork and finishes",
-      "proc.p2": "We design straight on the die-line, so nothing lands on a crease or under the glue. Foil and embossing sit on separate layers.",
+      "proc.p2": "I design straight on the die-line, so nothing lands on a crease or under the glue. Foil and embossing sit on separate layers.",
       "proc.o2": "Artwork on the die-line",
       "proc.t3": "Folding",
-      "proc.p3": "We fold a mock-up and check that everything meets: the drawing at the edges, small text, flaps.",
+      "proc.p3": "I fold a mock-up and check that everything meets: the drawing at the edges, small text, flaps.",
       "proc.o3": "Checked mock-up",
       "proc.t4": "Print files",
-      "proc.p4": "We prepare a PDF with CMYK and Pantone colours, bleed, and the die-line and finishes on separate layers.",
+      "proc.p4": "I prepare a PDF with CMYK and Pantone colours, bleed, and the die-line and finishes on separate layers.",
       "proc.o4": "Print-ready PDF",
       "faq.kicker": "Questions",
       "faq.title": "Questions and answers",
+      "faq.more": "Your question isn’t here? Write to me.",
+      "faq.cta": "Ask a question",
       "faq.q1": "How much does a logo or website cost?",
-      "faq.a1": "We quote every project individually after a short call — the price depends on the scope and the number of materials and pages. You get the quote in writing before we start.",
+      "faq.a1": "I quote every project individually after a short call — the price depends on the scope and the number of materials and pages. You get the quote in writing before I start.",
       "faq.q2": "How long does it take?",
-      "faq.a2": "We give the timeline together with the quote. It depends on the scope and on how quickly your feedback comes back.",
+      "faq.a2": "I give the timeline together with the quote. It depends on the scope and on how quickly your feedback comes back.",
       "faq.q3": "Can I order just a logo?",
       "faq.a3": "Yes. Each service can be ordered on its own, and you can come back for the identity or website later — everything will fit together.",
       "faq.q4": "What file formats will I get?",
       "faq.a4": "SVG and PDF for print and further work, PNG for the web and social media — in colour, single-colour and dark-background versions.",
       "faq.q5": "Will the website work on phones?",
-      "faq.a5": "Yes. We design for phones first, then extend the layout to tablet and desktop.",
+      "faq.a5": "Yes. I design for phones first, then extend the layout to tablet and desktop.",
       "faq.q6": "Do you work remotely?",
       "faq.a6": "Yes. The whole project runs online: video calls, presentations and files over the internet.",
       "contact.kicker": "Contact",
       "contact.title": "Let’s discuss your project",
-      "contact.sub": "Write what you do and what you need — we’ll reply with questions and a suggested time for a call.",
+      "contact.sub": "Write what you do and what you need — I’ll reply with questions and a suggested time for a call.",
       "contact.email": "Email",
       "contact.city": "Work",
       "contact.cityV": "Remote — with clients in Europe and the US",
       "form.kind": "What do you need?",
       "form.kId": "Identity",
+      "form.kPrint": "Print",
       "form.name": "Name",
       "form.contact": "Phone or email",
       "form.biz": "Business or project",
-      "form.bizPh": "e.g. a café in Nadodrze",
+      "form.bizPh": "e.g. a café",
       "form.msg": "Description",
       "form.msgPh": "What do you do, who are your customers, when do you need it?",
       "form.send": "Send enquiry",
@@ -164,36 +172,39 @@
       "form.need": "I need",
       "form.subject": "Design project — enquiry from {name}",
       "form.sent": "Opening your email app with a ready message. If nothing happened, write to {email}.",
-      "form.err": "Please enter your name and contact so we can reply.",
+      "form.err": "Please enter your name and contact so I can reply.",
       "footer.legal": "Every project is quoted individually after a call. Images on this site are illustrative visualisations.",
       "footer.more": "Murals and paintings for your walls"
     },
     uk: {
       "meta.title": "{brand} · Логотипи, айдентика, сайти",
-      "meta.desc": "Проєктуємо логотипи, візуальну айдентику та сайти для малого бізнесу. Працюємо віддалено. Ціна — після короткої розмови.",
+      "meta.desc": "Проєктую логотипи, візуальну айдентику та сайти для малого бізнесу. Працюю віддалено. Ціна — після короткої розмови.",
       "menu.open": "Відкрити меню",
+      "rail.map": "Гортати вбік",
+      "rail.prev": "Назад",
+      "rail.next": "Далі",
       "menu.close": "Закрити меню",
       "lang.label": "Мова сторінки",
       "lang.title": "Мова",
       "nav.skip": "Перейти до форми",
       "nav.services": "Послуги",
-      "nav.process": "Як працюємо",
+      "nav.process": "Як я працюю",
       "nav.faq": "FAQ",
       "nav.contact": "Контакт",
       "nav.murals": "Розпис і картини",
       "cta.short": "Обговорити проєкт",
       "hero.kicker": "Дизайн бренду та сайтів",
       "hero.title": "Логотипи, айдентика й сайти",
-      "hero.lead": "Проєктуємо знак, кольори й сайт як одну цілісну систему — щоб вашу компанію впізнавали на вивісці, в телефоні й на візитівці.",
+      "hero.lead": "Проєктую знак, кольори й сайт як одну цілісну систему — щоб вашу компанію впізнавали на вивісці, в телефоні й на візитівці.",
       "hero.cta2": "Переглянути послуги",
-      "hero.panel": "Що ми проєктуємо",
+      "hero.panel": "Що я проєктую",
       "svc.kicker": "Послуги",
-      "svc.title": "Що ми робимо",
-      "svc.sub": "Кожну послугу можна замовити окремо або разом. Починаємо з розмови про вашу компанію та клієнтів.",
+      "svc.title": "Що я роблю",
+      "svc.sub": "Кожну послугу можна замовити окремо або разом. Починаю з розмови про вашу компанію та клієнтів.",
       "nav.work": "Роботи",
       "nav.brand": "Брендинг",
       "work.kicker": "Сайти",
-      "work.title": "Наші проєкти",
+      "work.title": "Проєкти",
       "work.sub": "Три сайти для клієнтів зі США: мережа аптек, запис до лікаря й телемедицина.",
       "work.open": "Переглянути кейс",
       "case.close": "Закрити",
@@ -232,7 +243,7 @@
       "svc.l3d": "Публікація й підключення домену",
       "x.kicker": "Розпис з айдентикою",
       "x.title": "Від логотипа до <em>стіни</em>",
-      "x.text": "Ми також розписуємо стіни — готовий знак і кольори бренду можуть зʼявитися на стіні офісу, кавʼярні чи магазину.",
+      "x.text": "Я також розписую стіни — готовий знак і кольори бренду можуть зʼявитися на стіні офісу, кавʼярні чи магазину.",
       "x.cta": "Переглянути розпис і картини",
       "proc.sub": "Пересуньте повзунок, і плаский аркуш складеться в коробку.",
       "box.fold": "Складіть коробку",
@@ -249,58 +260,61 @@
       "brd.a6": "Відкрити брендбук: фотографія",
       "cre.kicker": "Рекламні креативи",
       "cre.title": "Реклама для CATTIX",
-      "cre.sub": "CATTIX — інструмент Google Ads на AI. Гортайте вбік.",
+      "cre.sub": "CATTIX — інструмент Google Ads на AI. Один ролик і девʼять креативів.",
       "cre.play": "Увімкнути ролик CATTIX",
       "proc.kicker": "Друк і упаковка",
-      "proc.title": "Як ми робимо упаковку",
+      "proc.title": "Як я роблю упаковку",
       "proc.res": "Результат",
       "proc.t1": "Розгортка",
-      "proc.p1": "Починаємо з розмірів продукту. Креслимо розгортку: лінії різу, згини, клапани й місце під клей.",
+      "proc.p1": "Починаю з розмірів продукту. Креслю розгортку: лінії різу, згини, клапани й місце під клей.",
       "proc.o1": "Розгортка в масштабі 1:1",
       "proc.t2": "Графіка й оздоблення",
-      "proc.p2": "Малюємо одразу на розгортці, щоб рисунок не потрапив на згин чи під клей. Фольга й тиснення йдуть окремими шарами.",
+      "proc.p2": "Малюю одразу на розгортці, щоб рисунок не потрапив на згин чи під клей. Фольга й тиснення йдуть окремими шарами.",
       "proc.o2": "Дизайн на розгортці",
       "proc.t3": "Складання",
-      "proc.p3": "Складаємо макет і перевіряємо, чи все сходиться: рисунок на ребрах, дрібний текст, клапани.",
+      "proc.p3": "Складаю макет і перевіряю, чи все сходиться: рисунок на ребрах, дрібний текст, клапани.",
       "proc.o3": "Перевірений макет",
       "proc.t4": "Файли до друку",
-      "proc.p4": "Готуємо PDF: CMYK і Pantone, вильоти, розгортка й оздоблення окремими шарами.",
+      "proc.p4": "Готую PDF: CMYK і Pantone, вильоти, розгортка й оздоблення окремими шарами.",
       "proc.o4": "PDF, готовий для друкарні",
       "faq.kicker": "Питання",
       "faq.title": "Питання й відповіді",
+      "faq.more": "Немає вашого питання? Напишіть мені.",
+      "faq.cta": "Поставити питання",
       "faq.q1": "Скільки коштує логотип або сайт?",
-      "faq.a1": "Кожен проєкт оцінюємо індивідуально після короткої розмови — ціна залежить від обсягу, кількості матеріалів і сторінок. Кошторис ви отримуєте письмово до початку роботи.",
+      "faq.a1": "Кожен проєкт оцінюю індивідуально після короткої розмови — ціна залежить від обсягу, кількості матеріалів і сторінок. Кошторис ви отримуєте письмово до початку роботи.",
       "faq.q2": "Скільки це триває?",
-      "faq.a2": "Терміни називаємо разом із кошторисом. Вони залежать від обсягу й від того, як швидко надходять ваші правки.",
+      "faq.a2": "Терміни називаю разом із кошторисом. Вони залежать від обсягу й від того, як швидко надходять ваші правки.",
       "faq.q3": "Чи можна замовити лише логотип?",
       "faq.a3": "Так. Кожну послугу можна замовити окремо, а до айдентики чи сайту повернутися пізніше — усе пасуватиме одне до одного.",
       "faq.q4": "У яких форматах я отримаю файли?",
       "faq.a4": "SVG і PDF — для друку й подальшої роботи, PNG — для інтернету й соцмереж; у кольоровій, одноколірній версії та для темного тла.",
       "faq.q5": "Чи працюватиме сайт на телефоні?",
-      "faq.a5": "Так. Спершу проєктуємо під телефон, а потім розширюємо макет на планшет і компʼютер.",
+      "faq.a5": "Так. Спершу проєктую під телефон, а потім розширюю макет на планшет і компʼютер.",
       "faq.q6": "Ви працюєте віддалено?",
-      "faq.a6": "Так. Весь проєкт проводимо онлайн: відеодзвінки, презентації та файли через інтернет.",
+      "faq.a6": "Так. Весь проєкт веду онлайн: відеодзвінки, презентації та файли через інтернет.",
       "contact.kicker": "Контакт",
       "contact.title": "Обговорімо ваш проєкт",
-      "contact.sub": "Напишіть, чим займаєтеся і що вам потрібно, — відповімо з питаннями та запропонуємо час для розмови.",
+      "contact.sub": "Напишіть, чим займаєтеся і що вам потрібно, — відповім із питаннями та запропоную час для розмови.",
       "contact.email": "E-mail",
       "contact.city": "Робота",
       "contact.cityV": "Віддалено — з клієнтами в Європі та США",
       "form.kind": "Що вам потрібно?",
       "form.kId": "Айдентика",
+      "form.kPrint": "Друк",
       "form.name": "Імʼя",
       "form.contact": "Телефон або e-mail",
       "form.biz": "Компанія або проєкт",
-      "form.bizPh": "напр. кавʼярня на Надодже",
+      "form.bizPh": "напр. кавʼярня",
       "form.msg": "Опис",
       "form.msgPh": "Чим ви займаєтеся, хто ваші клієнти, на коли потрібно?",
       "form.send": "Надіслати запит",
       "form.hint": "Відкриється ваша пошта з готовим листом.",
       "form.need": "Потрібно",
       "form.subject": "Дизайн-проєкт — запит від {name}",
-      "form.sent": "Відкриваємо вашу пошту з готовим листом. Якщо нічого не сталося, напишіть на {email}.",
-      "form.err": "Вкажіть імʼя та контакт, щоб ми могли відповісти.",
-      "footer.legal": "Кожен проєкт оцінюємо індивідуально після розмови. Зображення на сайті — ілюстративні візуалізації.",
+      "form.sent": "Відкривається ваша пошта з готовим листом. Якщо нічого не сталося, напишіть на {email}.",
+      "form.err": "Вкажіть імʼя та контакт, щоб я міг відповісти.",
+      "footer.legal": "Кожен проєкт оцінюю індивідуально після розмови. Зображення на сайті — ілюстративні візуалізації.",
       "footer.more": "Розпис стін і картини"
     }
   };
@@ -338,7 +352,6 @@
     $$("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     $$("[data-i18n-ph]").forEach(el => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
-    $$("[data-brand]").forEach(el => { el.textContent = CONFIG.brand; });
     document.title = t("meta.title");
     const md = $('meta[name="description"]'); if (md) md.content = t("meta.desc");
     const og = $('meta[property="og:locale"]'); if (og) og.content = LANGS[lang].og;
@@ -457,6 +470,147 @@
     reveals.forEach(el => el.classList.add("in"));
   }
   $("#yr").textContent = new Date().getFullYear();
+
+  /* ===== Стрічки: ряд гортається вбік, а під ним завжди видно мінікарту ряду.
+     Рамка на мінікарті — це видима частина: її можна тягнути, а по мініатюрі клікнути. ===== */
+  $$("[data-rail]").forEach((rail, n) => {
+    const vp = $(".rail-vp", rail), row = $(".rail-row", rail), items = [...row.children];
+    vp.id = "rail-" + (n + 1);
+    const ui = document.createElement("div");
+    ui.className = "rail-ui";
+    ui.innerHTML =
+      `<div class="rail-map" role="scrollbar" tabindex="0" aria-controls="${vp.id}" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="rail.map">
+        <div class="rail-ths" aria-hidden="true"></div><i class="rail-win" aria-hidden="true"><svg viewBox="0 0 24 12"><path d="M7 2 3 6l4 4M17 2l4 4-4 4"/></svg></i>
+      </div>
+      <div class="rail-btns"><button type="button" class="rail-b1" data-i18n-aria="rail.prev"></button><button type="button" class="rail-b2" data-i18n-aria="rail.next"></button></div>`;
+    rail.appendChild(ui);
+    const map = $(".rail-map", ui), ths = $(".rail-ths", ui), win = $(".rail-win", ui),
+          prev = $(".rail-b1", ui), next = $(".rail-b2", ui);
+    const thumbs = items.map(it => {
+      const s = document.createElement("span"), i = new Image(), m = it.querySelector("img, video");
+      i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.draggable = false;
+      i.src = m.getAttribute("poster") || m.getAttribute("src");
+      s.appendChild(i); ths.appendChild(s);
+      return s;
+    });
+
+    let content = 1, view = 1, pos = [], aim = null, idle = 0;
+    const max = () => vp.scrollWidth - vp.clientWidth;
+    const clamp = x => Math.max(0, Math.min(max(), x));
+
+    const paint = () => {
+      const x = clamp(vp.scrollLeft), m = max();
+      win.style.left = (x / content) * 100 + "%";
+      ths.style.setProperty("--a", (x / content) * 100 + "%");
+      ths.style.setProperty("--b", ((x + view) / content) * 100 + "%");
+      map.setAttribute("aria-valuenow", m > 0 ? Math.round((x / m) * 100) : 0);
+      prev.setAttribute("aria-disabled", String(x < 2));
+      next.setAttribute("aria-disabled", String(x > m - 2));
+    };
+    const layout = () => {
+      const x0 = items[0].offsetLeft, last = items[items.length - 1];
+      rail.style.setProperty("--vw", root.clientWidth + "px");
+      content = last.offsetLeft + last.offsetWidth - x0 || 1;
+      view = Math.min(content, vp.clientWidth - 2 * parseFloat(getComputedStyle(row).paddingLeft));
+      pos = items.map(i => i.offsetLeft - x0);
+      // мінікарта зменшена рівно в стільки разів, у скільки мініатюра менша за картинку
+      const pic = items[0].querySelector("img, video").offsetHeight || 1;
+      map.style.width = content * (map.clientHeight / pic) + "px";
+      thumbs.forEach((s, i) => {
+        s.style.left = (pos[i] / content) * 100 + "%";
+        s.style.width = (items[i].offsetWidth / content) * 100 + "%";
+      });
+      win.style.width = (view / content) * 100 + "%";
+      paint();
+    };
+
+    const rest = () => { aim = null; if (!rail.matches(".scrub, .pull")) rail.classList.remove("free"); };
+    const go = (x, now) => {
+      aim = clamp(x);
+      vp.scrollTo({ left: aim, behavior: RM || now ? "auto" : "smooth" });
+    };
+    const near = x => pos.reduce((a, p) => Math.abs(Math.min(p, max()) - x) < Math.abs(a - x) ? Math.min(p, max()) : a, 0);
+    const step = d => {
+      const x = aim ?? vp.scrollLeft;
+      const to = d > 0 ? pos.find(p => p > x + 4) : [...pos].reverse().find(p => p < x - 4);
+      go(to ?? (d > 0 ? max() : 0));
+    };
+    vp.addEventListener("scroll", () => {
+      paint();
+      clearTimeout(idle); idle = setTimeout(rest, 160);
+    }, { passive: true });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    map.addEventListener("keydown", e => {
+      const k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+      if (k) step(k); else if (e.key === "Home") go(0); else if (e.key === "End") go(max()); else return;
+      e.preventDefault();
+    });
+
+    // рамку тягнуть; клік по мініатюрі веде до її картинки
+    map.addEventListener("pointerdown", e => {
+      if (e.button) return;
+      const box = map.getBoundingClientRect(), w = win.getBoundingClientRect();
+      const inside = e.clientX >= w.left && e.clientX <= w.right;
+      const grab = inside ? e.clientX - w.left : w.width / 2, x0 = e.clientX;
+      let moved = false;
+      map.setPointerCapture(e.pointerId);
+      const move = ev => {
+        if (!moved && Math.abs(ev.clientX - x0) < 4) return;
+        moved = true; rail.classList.add("scrub", "free");
+        go(((ev.clientX - grab - box.left) / box.width) * content, true);
+      };
+      const up = ev => {
+        map.removeEventListener("pointermove", move);
+        map.removeEventListener("pointerup", up);
+        map.removeEventListener("pointercancel", up);
+        rail.classList.remove("scrub");
+        if (moved) go(near(vp.scrollLeft));
+        else if (!inside && ev.type === "pointerup") {
+          const at = ((x0 - box.left) / box.width) * content;
+          go(pos.filter(p => p <= at).pop() || 0);
+        }
+      };
+      map.addEventListener("pointermove", move);
+      map.addEventListener("pointerup", up);
+      map.addEventListener("pointercancel", up);
+    });
+
+    // сам ряд теж можна тягнути мишкою; після протягування клік не спрацьовує
+    vp.addEventListener("dragstart", e => e.preventDefault());
+    vp.addEventListener("pointerdown", e => {
+      if (e.button || e.pointerType !== "mouse") return;
+      const x0 = e.clientX, s0 = vp.scrollLeft;
+      let moved = false, px = x0, pt = e.timeStamp, v = 0;
+      const move = ev => {
+        if (!moved && Math.abs(ev.clientX - x0) < 6) return;
+        if (!moved) { moved = true; vp.setPointerCapture(e.pointerId); rail.classList.add("pull", "free"); }
+        const dt = Math.max(1, ev.timeStamp - pt);
+        v = .6 * v + .4 * (ev.clientX - px) / dt; px = ev.clientX; pt = ev.timeStamp;
+        go(s0 - (ev.clientX - x0), true);
+      };
+      const up = ev => {
+        removeEventListener("pointermove", move);
+        removeEventListener("pointerup", up);
+        removeEventListener("pointercancel", up);
+        if (!moved) return;
+        rail.classList.remove("pull");
+        const stop = c => { c.stopPropagation(); c.preventDefault(); };
+        vp.addEventListener("click", stop, { capture: true, once: true });
+        setTimeout(() => vp.removeEventListener("click", stop, true), 0);
+        // кидок докочує ряд щонайбільше на пів екрана
+        const roll = ev.timeStamp - pt < 80 ? Math.max(-view / 2, Math.min(view / 2, v * 260)) : 0;
+        go(near(clamp(vp.scrollLeft - roll)));
+      };
+      addEventListener("pointermove", move);
+      addEventListener("pointerup", up);
+      addEventListener("pointercancel", up);
+    });
+
+    const ro = new ResizeObserver(layout);
+    ro.observe(vp); ro.observe(row);
+    layout();
+  });
 
   /* ===== Картка з відео: наведення вмикає, дотик — по кліку ===== */
   $$("[data-vplay]").forEach(card => {
