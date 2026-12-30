@@ -84,6 +84,8 @@
     $$(".lang-cur").forEach(el => { el.textContent = LANGS[lang].label; });
     $$('[role="menuitemradio"][data-lang]').forEach(b => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
     $$(".seg [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    // посилання на сайт дизайну веде тією самою мовою
+    $$('a[href^="design/"]').forEach(a => { a.setAttribute("href", "design/?lang=" + lang); });
     syncBurgerLabel();
     renderPaint(true);
     renderCalc(true);
