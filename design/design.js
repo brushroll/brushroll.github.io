@@ -475,7 +475,7 @@
     ironsail: { name: "Ironsail Pharma", dir: "img/case/ironsail", s: ["1400x1084", "1400x1300", "1400x1096", "1400x947", "1400x1477", "1400x1427", "1400x947", "1400x727", "1400x854", "1400x947", "1400x879", "1400x1514", "1400x802", "1400x805", "1400x977", "1400x540"] },
     uberdoc: { name: "UberDoc", dir: "img/case/uberdoc", s: ["1400x933", "1400x452", "1400x781", "1400x788", "1400x788", "1400x933", "1400x2036", "1400x949", "1400x1890", "1400x839", "1400x1901", "1400x1199", "1400x1364", "1400x933", "1400x2212", "1400x933", "1400x809", "1400x1050", "1400x933"] },
     vitabella: { name: "Vita Bella Health", dir: "img/case/vitabella", s: ["1400x1050", "1400x867", "1400x1423", "1400x859", "1400x1910", "1400x1050", "1400x1237", "1400x1050", "1400x1021", "1400x1017", "1400x1199", "1400x1050", "1400x936", "1400x1050", "1400x969", "1400x1061", "1400x933", "1400x591"] },
-    atlas: { name: "Atlas Men’s Health", dir: "img/case/atlas", s: Array(21).fill("1684x1191") }
+    atlas: { name: "Atlas Men’s Health", dir: "img/case/atlas", s: Array(23).fill("1684x1191") }
   };
   const cs = $("#case-view");
   if (cs) {
