@@ -331,6 +331,11 @@
     $$(".seg [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     // посилання на сайт розпису веде тією самою мовою
     $$('a[href^="../"]').forEach(a => { a.href = "../?lang=" + lang; });
+    // переходи між головною й «Послугами» теж зберігають мову
+    $$('a[href^="uslugi.html"], a[href^="index.html"]').forEach(a => {
+      const [page, hash] = a.getAttribute("href").split("#");
+      a.setAttribute("href", page.split("?")[0] + "?lang=" + lang + (hash ? "#" + hash : ""));
+    });
     syncBurgerLabel();
     formStatus("");
     if (fromUser) {
