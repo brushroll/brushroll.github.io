@@ -5,7 +5,7 @@
   /* ===== Налаштування — ті самі контакти, що в ../app.js (міняй в обох місцях) ===== */
   const CONFIG = {
     brand: "Mykhailo Ryndzak",   // імʼя у шапці й футері
-    title: "ROZMAI · Mykhailo Ryndzak",   // повна назва в заголовку вкладки
+    title: "ROZMAI",   // повна назва в заголовку вкладки
     email: "mryndzak38@gmail.com",    // куди приходять заявки
     whatsapp: "+380508768859"                      // номер з кодом країни, напр. "+48 512 345 678"; порожньо — сховано
   };
@@ -25,7 +25,7 @@
   };
   const T = {
     pl: {
-      "meta.title": "{brand} — logo, identyfikacja wizualna, strony www",
+      "meta.title": "{brand} · Logo, identyfikacja, strony www",
       "meta.desc": "Projektujemy logo, identyfikację wizualną i strony internetowe dla małych firm. Pracujemy zdalnie. Wycena po krótkiej rozmowie.",
       "menu.close": "Zamknij menu",
       "form.need": "Potrzebuję",
@@ -34,7 +34,7 @@
       "form.err": "Podaj imię i kontakt, żebyśmy mogli odpowiedzieć."
     },
     en: {
-      "meta.title": "{brand} — logos, brand identity, websites",
+      "meta.title": "{brand} · Logos, brand identity, websites",
       "meta.desc": "We design logos, visual identities and websites for small businesses. We work remotely. Quote after a short call.",
       "menu.open": "Open menu",
       "menu.close": "Close menu",
@@ -160,7 +160,7 @@
       "footer.more": "Murals and paintings for your walls"
     },
     uk: {
-      "meta.title": "{brand} — логотипи, айдентика, сайти",
+      "meta.title": "{brand} · Логотипи, айдентика, сайти",
       "meta.desc": "Проєктуємо логотипи, візуальну айдентику та сайти для малого бізнесу. Працюємо віддалено. Ціна — після короткої розмови.",
       "menu.open": "Відкрити меню",
       "menu.close": "Закрити меню",

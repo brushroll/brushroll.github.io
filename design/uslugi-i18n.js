@@ -2,12 +2,12 @@
    Файл підключається ПЕРЕД design.js, який домішує window.T_EXTRA у свій словник. */
 window.T_EXTRA = {
   pl: {
-    "meta.title": "{brand} — usługi projektowe: marka, strony www, druk i grafika",
+    "meta.title": "{brand} · Usługi",
     "meta.desc": "Logo i identyfikacja wizualna, strony internetowe, materiały do druku i grafika cyfrowa dla małych firm. Pracujemy zdalnie. Wycena po krótkiej rozmowie."
   },
 
   en: {
-    "meta.title": "{brand} — design services: brand, websites, print and digital graphics",
+    "meta.title": "{brand} · Services",
     "meta.desc": "Logo and visual identity, websites, print materials and digital graphics for small businesses. We work remotely. Quote after a short call.",
 
     "u.hero.k": "Services",
@@ -120,7 +120,7 @@ window.T_EXTRA = {
   },
 
   uk: {
-    "meta.title": "{brand} — дизайн-послуги: бренд, сайти, друк і цифрова графіка",
+    "meta.title": "{brand} · Послуги",
     "meta.desc": "Логотип і візуальна айдентика, сайти, матеріали для друку та цифрова графіка для малого бізнесу. Працюємо віддалено. Оцінка після короткої розмови.",
 
     "u.hero.k": "Послуги",
