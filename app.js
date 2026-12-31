@@ -188,13 +188,67 @@
   setAcc(0);
   }
 
-  /* ===== Процес: картки лягають стосом, ліворуч видно, скільки вже сплачено ===== */
+  /* ===== Процес: 3D-кімната на прокрутку =====
+     Кроки лежать поверх сцени, а p (0…5) каже їй, що показувати.
+     Без WebGL2, з економією трафіку чи зменшеним рухом лишаються звичайні картки стосом. */
   const steps = $$(".steps .st"), navItems = $$(".proc-nav li"), pm = $(".pm"), pmV = $("#pm-v");
-  let procI = -1;
+  const proces = $("#proces"), p3 = $(".p3"), p3Stage = $(".p3-stage"), mqP3 = matchMedia("(min-width:901px)");
+  let procI = -1, on3d = false, rowH = 1, topH = 0;
+  const has3d = () => {
+    if (RM || !p3 || !("DecompressionStream" in window) || !("createImageBitmap" in window)) return false;
+    if (navigator.connection && navigator.connection.saveData) return false;
+    const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!g) return false;
+    const ok = g.getParameter(g.MAX_TEXTURE_SIZE) >= 4096 && g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS) >= 8;
+    const x = g.getExtension("WEBGL_lose_context");
+    if (x) x.loseContext();
+    return ok;
+  };
+  const p3Size = () => {
+    if (!on3d) return;
+    rowH = parseFloat(getComputedStyle($(".steps")).gridTemplateRows) || innerHeight;
+    topH = parseFloat(getComputedStyle(p3Stage).top) || 0;
+  };
+  const p3P = () => (topH - p3.getBoundingClientRect().top) / rowH - (mqP3.matches ? 0 : .15);
+  function set3d(on) {
+    on3d = on;
+    proces.classList.toggle("p3-on", on);
+    p3.hidden = !on;
+    if (on) p3.append($(".steps"), $(".proc-meter"));
+    else { $(".proc-side").append($(".proc-meter")); $(".proc").append($(".steps")); }
+    p3Size();
+  }
+  const fail3d = why => {
+    if (!on3d) return;
+    console.warn("3D:", why);
+    set3d(false); procI = -1; onProc();
+  };
+  if (has3d()) {
+    set3d(true);
+    addEventListener("resize", p3Size);
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const s = document.createElement("script");
+      s.src = "room3d.js?v=20270113";
+      s.onerror = () => fail3d("script");
+      s.onload = () => Room3D.start({
+        canvas: $("canvas", p3Stage), getP: p3P, lang: () => root.lang,
+        small: Math.min(screen.width, screen.height) < 700,
+        onReady: () => p3Stage.classList.add("ready"),
+        onFail: () => fail3d("context lost")
+      }).then(r => { p3Stage.room = r; }, e => fail3d(e.message));
+      document.head.append(s);
+    }, { rootMargin: "1600px 0px" });
+    io.observe(p3);
+  }
   function onProc() {
-    const line = innerHeight * .55;
     let k = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) k = i; });
+    if (on3d) k = Math.max(0, Math.min(steps.length - 1, Math.floor(p3P() + (mqP3.matches ? .42 : .2))));
+    else {
+      const line = innerHeight * .55;
+      steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) k = i; });
+    }
     if (k === procI) return;
     procI = k;
     steps.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); });

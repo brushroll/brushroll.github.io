@@ -665,3 +665,48 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
 }
 .ftr-nav a{white-space:nowrap}
 @media (min-width:901px) and (max-width:1100px){.ftr-in{column-gap:32px}}
+
+/* ───────── Процес: 3D-кімната на прокрутку ───────── */
+.p3[hidden]{display:none}
+.wall .sec.p3-on{padding-bottom:0}
+.p3-on .proc{display:block}
+.p3-on .proc-side{position:static}
+.p3-on .proc-side .sec-head{margin-bottom:clamp(30px,3.6vw,48px)}
+.p3{--hs:calc(100vh - var(--hdr));display:grid;position:relative}
+@supports (height:1svh){.p3{--hs:calc(100svh - var(--hdr))}}
+.p3>*{grid-area:1/1;min-width:0}
+.p3-stage{position:sticky;top:var(--hdr);z-index:0;align-self:start;height:var(--hs);overflow:hidden;
+  background:#d9dcdd url(room/poster.webp) center/cover}
+.p3-stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s}
+.p3-stage.ready canvas{opacity:1}
+.p3 .steps{position:relative;z-index:1;display:grid;grid-template-rows:repeat(5,var(--hs));align-items:center;gap:0;
+  width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut) calc(var(--hs) * 1.08);pointer-events:none}
+.p3 .st{position:relative;top:auto;width:min(400px,100%);min-height:0;gap:12px;padding:28px 32px 32px;pointer-events:auto;box-shadow:none}
+.p3 .st.past{background:#fff}
+.p3 .st-top{padding-bottom:28px}
+.p3 .proc-meter{position:sticky;top:calc(var(--hdr) + var(--hs) - 96px);z-index:2;align-self:start;justify-self:center;margin:calc(var(--hs) - 96px) 0 28px;
+  display:flex;flex-direction:row;align-items:center;gap:32px;height:68px;padding:0 28px;background:#fff;
+  width:calc(100% - 2 * var(--gut));max-width:calc(1440px - 2 * var(--gut))}
+.p3 .proc-nav{flex:1;flex-direction:row;justify-content:space-between;gap:20px}
+.p3 .proc-nav li{gap:10px;padding:0;font-size:15px;white-space:nowrap}
+.p3 .proc-nav li::after{display:none}
+.p3 .proc-nav li span:first-child{width:auto}
+.p3 .proc-nav li.on span:first-child{color:var(--accent)}
+.p3 .pm{flex:0 0 210px;flex-direction:column;gap:8px;padding:0 0 0 28px;border-top:0;border-left:1px solid var(--line)}
+.p3 .pm-top b{font-size:22px}
+.p3 .pm-bar{height:4px}
+@media (min-width:901px) and (max-width:1240px){
+  .p3 .proc-nav li span:last-child{display:none}
+  .p3 .proc-nav li.on span:last-child{display:inline}
+}
+@media (max-width:900px){
+  /* сцена зверху, картки кроків проходять під нею */
+  .p3{--sh:calc(var(--hs) * .54);--row:calc(var(--hs) * .86)}
+  .p3-stage{z-index:2;height:var(--sh);background-image:url(room/poster_s.webp)}
+  .p3 .steps{grid-template-rows:repeat(4,var(--row)) calc(var(--row) * 1.15 + var(--hs) - var(--sh));align-items:start;padding:var(--sh) var(--gut) 0}
+  .p3 .st{position:sticky;top:calc(var(--hdr) + var(--sh) + 16px);width:100%;padding:20px 22px 24px;gap:10px}
+  .p3 .st-top{padding-bottom:6px;margin-bottom:0}
+  .p3 .st-n{font-size:40px}
+  .p3 .st-ic{width:44px;height:44px}
+  .p3 .proc-meter{display:none}
+}
