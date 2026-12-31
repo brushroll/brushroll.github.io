@@ -199,7 +199,7 @@
     if (navigator.connection && navigator.connection.saveData) return false;
     const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
     if (!g) return false;
-    const ok = g.getParameter(g.MAX_TEXTURE_SIZE) >= 4096 && g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS) >= 8;
+    const ok = g.getParameter(g.MAX_TEXTURE_SIZE) >= 4096 && g.getParameter(g.MAX_TEXTURE_IMAGE_UNITS) >= 16;
     const x = g.getExtension("WEBGL_lose_context");
     if (x) x.loseContext();
     return ok;
@@ -230,7 +230,7 @@
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
       const s = document.createElement("script");
-      s.src = "room3d.js?v=20270113";
+      s.src = "room3d.js?v=20270114";
       s.onerror = () => fail3d("script");
       s.onload = () => Room3D.start({
         canvas: $("canvas", p3Stage), getP: p3P, lang: () => root.lang,

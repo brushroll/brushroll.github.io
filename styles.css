@@ -676,7 +676,7 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
 @supports (height:1svh){.p3{--hs:calc(100svh - var(--hdr))}}
 .p3>*{grid-area:1/1;min-width:0}
 .p3-stage{position:sticky;top:var(--hdr);z-index:0;align-self:start;height:var(--hs);overflow:hidden;
-  background:#d9dcdd url(room/poster.webp) center/cover}
+  background:#d9dcdd url(room/poster.webp?v=20270114) center/cover}
 .p3-stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s}
 .p3-stage.ready canvas{opacity:1}
 .p3 .steps{position:relative;z-index:1;display:grid;grid-template-rows:repeat(5,var(--hs));align-items:center;gap:0;
@@ -702,7 +702,7 @@ html.js:not(.rm) [data-reveal].in{opacity:1;transform:none}
 @media (max-width:900px){
   /* сцена зверху, картки кроків проходять під нею */
   .p3{--sh:calc(var(--hs) * .54);--row:calc(var(--hs) * .86)}
-  .p3-stage{z-index:2;height:var(--sh);background-image:url(room/poster_s.webp)}
+  .p3-stage{z-index:2;height:var(--sh);background-image:url(room/poster_s.webp?v=20270114)}
   .p3 .steps{grid-template-rows:repeat(4,var(--row)) calc(var(--row) * 1.15 + var(--hs) - var(--sh));align-items:start;padding:var(--sh) var(--gut) 0}
   .p3 .st{position:sticky;top:calc(var(--hdr) + var(--sh) + 16px);width:100%;padding:20px 22px 24px;gap:10px}
   .p3 .st-top{padding-bottom:6px;margin-bottom:0}
