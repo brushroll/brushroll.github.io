@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Inter:opsz,wght@14..32,500..700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../img/hero-studio.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css?v=20270105">
-  <link rel="stylesheet" href="design.css?v=20270109">
+  <link rel="stylesheet" href="design.css?v=20270111">
   <script>
     document.documentElement.classList.add("js");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("rm");
@@ -113,19 +113,27 @@
           <h2 id="svc-title" data-i18n="svc.title">Co robię</h2>
           <p class="sub" data-i18n="svc.sub">Każdą usługę można zamówić osobno albo razem. Zaczynam od rozmowy o Twojej firmie i klientach.</p>
         </header>
-        <div class="svc-banner" data-reveal>
-          <div class="sb-media">
-            <div class="sb-v" data-vplay>
-              <video poster="img/work/alchemist.jpg" muted loop playsinline preload="none" width="1280" height="720">
-                <source src="img/work/alchemist.mp4" type="video/mp4">
-              </video>
-              <span class="sb-cap" data-i18n="svc.cap1">Alchemist Peptides — identyfikacja</span>
-              <button class="wc-play" type="button" data-i18n-aria="svc.play" aria-label="Odtwórz film: identyfikacja Alchemist Peptides">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>
-              </button>
+        <!-- Ноутбук відкривається на прокрутку (design.js). Без скриптів тут лишається звичайне відео з кнопками програвача -->
+        <div class="svc-mac" id="mac">
+          <div class="mac-pin">
+            <div class="mac-track">
+              <figure class="mac-fig">
+                <div class="mac-stage">
+                  <canvas class="mac-cv" aria-hidden="true"></canvas>
+                  <div class="mac-scr">
+                    <video poster="img/work/alchemist.jpg" controls muted loop playsinline preload="none" width="1280" height="720">
+                      <source src="img/work/alchemist.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+                <figcaption class="mac-cap">
+                  <button class="mac-play" type="button" hidden aria-pressed="false" data-i18n-aria="svc.play" aria-label="Odtwórz film: identyfikacja Alchemist Peptides">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5l11 6.5-11 6.5z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg>
+                  </button>
+                  <span data-i18n="svc.cap1">Alchemist Peptides — identyfikacja</span>
+                </figcaption>
+              </figure>
             </div>
-          </div>
-          <div class="sb-body">
             <div class="sb-cols">
             <div class="sb-col">
               <h3 id="s-logo" data-i18n="svc.t1">Logo</h3>
@@ -388,6 +396,6 @@
     </div>
   </div>
 
-  <script src="design.js?v=20270109"></script>
+  <script src="design.js?v=20270111"></script>
 </body>
 </html>

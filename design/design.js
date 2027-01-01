@@ -794,5 +794,188 @@
     near.observe(fig);
   })();
 
+  /* ===== Послуги: ноутбук відкривається на прокрутку =====
+     Кадри кришки намальовано наперед (img/mac), а відео справжнє: воно лягає на екран за чотирма кутами
+     з quads.json. Якщо кадри не завантажились — лишається звичайне відео з програвачем. */
+  (function () {
+    const box = $("#mac"); if (!box) return;
+    const pin = $(".mac-pin", box), track = $(".mac-track", box), fig = $(".mac-fig", box), stage = $(".mac-stage", box),
+      cv = $(".mac-cv", box), scr = $(".mac-scr", box), cap = $(".mac-cap", box), btn = $(".mac-play", box),
+      v = $("video", box), cards = $$(".sb-col", box), g = cv.getContext("2d");
+    if (!g || !("IntersectionObserver" in window)) return;
+    const wideMq = matchMedia("(min-width:1100px) and (min-height:680px)");
+    const PW = 1024, PH = 672, DIR = "img/mac/";
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+    const seg = (x, a, b) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+    const lerp = (a, b, k) => a + (b - a) * k;
+
+    box.classList.add(RM ? "still" : "on");
+    v.removeAttribute("controls"); btn.hidden = false;
+
+    let Q = null, N = 0, set = "d", imgs = [], hi = {}, dead = false, started = false;
+    let wide = false, vh = 1, sc = 1, fw = 1, fh = 1, dx = 0, dy = 0, topPx = 0, cur = null, raf = 0, last = 0, drawn = "", seen = false, lid = 0;
+    let wanted = !RM;            // чи хоче людина, щоб відео грало
+
+    const fail = () => {
+      if (dead) return; dead = true;
+      box.classList.remove("on", "still");
+      [stage, scr, cap].concat(cards).forEach(e => e.removeAttribute("style"));
+      cards.forEach(c => c.classList.add("in"));
+      v.setAttribute("controls", ""); btn.hidden = true;
+    };
+
+    /* прямокутник PW×PH → чотири кути на кадрі (matrix3d) */
+    const toQuad = (q, w, h) => {
+      const x0 = q[1] * w, y0 = q[2] * h, x1 = q[3] * w, y1 = q[4] * h, x2 = q[5] * w, y2 = q[6] * h, x3 = q[7] * w, y3 = q[8] * h;
+      const a1 = x1 - x2, a2 = x3 - x2, a3 = x0 - x1 + x2 - x3, b1 = y1 - y2, b2 = y3 - y2, b3 = y0 - y1 + y2 - y3;
+      const d = a1 * b2 - a2 * b1, G = (a3 * b2 - a2 * b3) / d, H = (a1 * b3 - a3 * b1) / d;
+      const m = [(x1 - x0 + G * x1) / PW, (y1 - y0 + G * y1) / PW, 0, G / PW,
+        (x3 - x0 + H * x3) / PH, (y3 - y0 + H * y3) / PH, 0, H / PH, 0, 0, 1, 0, x0, y0, 0, 1];
+      return "matrix3d(" + m.map(n => n.toFixed(8)).join(",") + ")";
+    };
+
+    const nearest = k => {
+      for (let d = 0; d < N; d++) { if (imgs[k - d]) return k - d; if (imgs[k + d]) return k + d; }
+      return -1;
+    };
+    const draw = () => {
+      if (!Q) return;
+      const k = nearest(Math.round(lid * (N - 1))); if (k < 0) return;
+      const im = hi[k] || imgs[k], id = k + "|" + (hi[k] ? 1 : 0) + "|" + cv.width;
+      if (id !== drawn) {
+        drawn = id;
+        g.clearRect(0, 0, cv.width, cv.height);
+        g.drawImage(im, 0, 0, cv.width, cv.height);
+        const q = Q.q[k], on = q[0] ? seg(k / (N - 1), .2, .52) : 0;
+        scr.style.opacity = on;
+        scr.style.visibility = on ? "visible" : "hidden";
+        if (on) scr.style.transform = toQuad(q, fw, fh);
+      }
+    };
+
+    const measure = () => {
+      wide = wideMq.matches; vh = innerHeight; drawn = "";
+      fw = stage.offsetWidth; fh = stage.offsetHeight;
+      const hdrH = parseFloat(getComputedStyle(root).getPropertyValue("--hdr")) || 72;
+      if (RM) { sc = 1; }
+      else if (wide) {
+        topPx = hdrH;
+        const pw = pin.clientWidth, ph = pin.clientHeight, fx = fig.offsetLeft + stage.offsetLeft, fy = fig.offsetTop + stage.offsetTop;
+        sc = Math.max(1, Math.min((ph + 30) / fh, document.documentElement.clientWidth / fw));
+        dx = pw / 2 - (fx + fw / 2); dy = (ph - 30) / 2 - (fy + fh / 2);
+      } else {
+        sc = 1; topPx = Math.max(hdrH + 8, (vh - fig.offsetHeight) / 2);
+        box.style.setProperty("--mac-top", topPx + "px");
+        stage.style.transform = cap.style.transform = "";
+        cap.style.opacity = "";
+        cards.forEach(c => { c.style.opacity = c.style.transform = ""; });
+      }
+      const px = Math.round(Math.min(2000, fw * sc * Math.min(devicePixelRatio || 1, 3)));
+      if (cv.width !== px) { cv.width = px; cv.height = Math.round(px * .8); }
+    };
+
+    const where = () => (topPx - (wide ? box : track).getBoundingClientRect().top) / vh;
+    const apply = u => {
+      if (RM) { lid = 1; draw(); return; }
+      if (wide) {
+        lid = clamp((u + .28) / 1.2, 0, 1);
+        const m = seg(u, 1, 1.45), s = lerp(sc, 1, m), x = lerp(dx, 0, m), y = lerp(dy, 0, m);
+        stage.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
+        cap.style.transform = "translate3d(" + x.toFixed(2) + "px," + (y + fh * (s - 1) * .43).toFixed(2) + "px,0)";
+        cards.forEach((c, i) => {
+          const a = seg(u, 1.28 + i * .13, 1.5 + i * .13);
+          c.style.opacity = a.toFixed(3);
+          c.style.transform = "translate3d(0," + ((1 - a) * 34).toFixed(1) + "px,0)";
+        });
+      } else {
+        lid = clamp((u + .32) / .86, 0, 1);
+      }
+      cap.style.opacity = seg(lid, .5, .8).toFixed(3);
+      draw(); video();
+    };
+
+    /* відео грає, лише поки ноутбук відкритий і його видно */
+    const video = () => {
+      const go = wanted && seen && (RM || lid > .3);
+      if (go && v.paused) v.play().catch(() => {});
+      else if (!go && !v.paused) v.pause();
+    };
+    const label = () => btn.setAttribute("aria-pressed", String(!v.paused));
+    v.addEventListener("play", label); v.addEventListener("pause", label);
+    const toggle = () => { wanted = v.paused; video(); };
+    btn.addEventListener("click", toggle);
+    scr.addEventListener("click", toggle);
+
+    /* плавно доганяємо прокрутку */
+    const tick = now => {
+      raf = 0; if (dead) return;
+      const to = where(), dt = Math.min(250, now - last || 16); last = now;
+      if (cur === null || !seen) cur = to; else cur += (to - cur) * (1 - Math.exp(-dt / 95));
+      if (Math.abs(to - cur) < .0006) cur = to;
+      apply(cur);
+      if (cur !== to) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+
+    const pic = src => new Promise((ok, no) => {
+      const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = no; i.src = src + VER;
+    });
+    const name = k => String(k).padStart(3, "0") + ".webp";
+    const load = async () => {
+      if (started) return; started = true;
+      try {
+        set = fw * sc * (devicePixelRatio || 1) > 1000 && wide ? "d" : "m";
+        const r = await fetch(DIR + "quads.json" + VER); if (!r.ok) throw 0;
+        const data = await r.json(), n = data.q.length, end = n - 1;
+        const first = RM ? [end] : [0, end];
+        const got = await Promise.all(first.map(k => pic(DIR + set + "/" + name(k))));
+        if (dead) return;
+        N = n; Q = data; first.forEach((k, i) => { imgs[k] = got[i]; });
+        drawn = ""; kick();
+        if (fw * sc * (devicePixelRatio || 1) > 1000)
+          first.slice().reverse().forEach(k => pic(DIR + "hi/" + name(k)).then(i => { hi[k] = i; drawn = ""; kick(); }, () => {}));
+        if (RM) return;
+        // спершу кожен 16-й кадр, далі щільніше: рух плавний ще до повного завантаження
+        const order = [], had = new Set(first);
+        for (let st = 16; st >= 1; st /= 2) for (let k = 0; k < n; k += st) if (!had.has(k)) { had.add(k); order.push(k); }
+        const worker = async () => {
+          while (order.length) {
+            const k = order.shift();
+            try { imgs[k] = await pic(DIR + set + "/" + name(k)); kick(); } catch (e) { /* сусідній кадр замінить */ }
+          }
+        };
+        for (let i = 0; i < 6; i++) worker();
+      } catch (e) { fail(); }
+    };
+
+    const near = new IntersectionObserver(es => {
+      if (!es[es.length - 1].isIntersecting) return;
+      near.disconnect(); v.preload = RM ? "metadata" : "auto"; load();
+    }, { rootMargin: "1400px" });
+    near.observe(box);
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; kick(); if (!seen) v.pause(); }).observe(fig);
+    const inn = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); inn.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    cards.forEach(c => inn.observe(c));
+
+    /* посилання з першого екрана на картку: на широкому екрані картки видно, коли ноутбук уже відкритий */
+    const jump = id => {
+      if (RM || dead || !wide || !cards.some(c => c.contains(document.getElementById(id)))) return false;
+      scrollTo({ top: box.getBoundingClientRect().top + scrollY - topPx + vh * 1.96, behavior: "smooth" });
+      return true;
+    };
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#s-"]');
+      if (a && !e.metaKey && !e.ctrlKey && jump(a.hash.slice(1))) { e.preventDefault(); history.pushState(null, "", a.hash); }
+    });
+    if (location.hash.startsWith("#s-")) addEventListener("load", () => jump(location.hash.slice(1)));
+
+    measure(); kick();
+    addEventListener("scroll", kick, { passive: true });
+    new ResizeObserver(() => { if (!dead) { measure(); cur = null; kick(); } }).observe(stage);
+    addEventListener("resize", () => { if (!dead) { measure(); cur = null; kick(); } });
+  })();
+
   setLang(initialLang(), false);
 })();
